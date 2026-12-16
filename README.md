@@ -61,7 +61,7 @@ Para correrlas contra PostgreSQL, crea una base aparte (`createdb refugio_test`)
 REFUGIO_TEST_DATABASE_URL=postgresql+psycopg://localhost/refugio_test pytest
 ```
 
-Las pruebas de la web se corren desde la raíz del repositorio:
+Las pruebas de la web necesitan Node 22 o superior (con versiones anteriores `node --test` no reconoce el patrón de archivos) y se corren desde la raíz del repositorio:
 
 ```bash
 node --test "web/tests/*.test.mjs"
