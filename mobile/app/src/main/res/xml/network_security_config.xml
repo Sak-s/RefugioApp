@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Entorno académico: la API corre en el computador del equipo por HTTP (10.0.2.2 o IP local).
+  En producción se debe publicar la API con HTTPS y poner cleartextTrafficPermitted="false".
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
