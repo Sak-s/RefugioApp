@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Perfil">
+<rect x="1" y="1" width="30" height="30" rx="15" fill="#E2E8F0"/>
+<rect x="1" y="1" width="30" height="30" rx="15" stroke="white" stroke-width="2"/>
+<path id="Vector" d="M16 16.6667C17.8408 16.6667 19.333 15.1743 19.333 13.3333C19.333 11.4924 17.8408 10 16 10C14.1592 10 12.667 11.4924 12.667 13.3333C12.667 15.1743 14.1592 16.6667 16 16.6667ZM16 16.6667C17.4143 16.6667 18.7708 17.2286 19.7709 18.2288C20.771 19.229 21.3328 20.5855 21.3328 22M16 16.6667C14.5857 16.6667 13.2292 17.2286 12.2291 18.2288C11.229 19.229 10.6672 20.5855 10.6672 22" stroke-width="1.5" stroke-linecap="round" stroke="#64748B"/>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración · Refugio</title>
+  <meta name="description" content="Refugio: recomendaciones saludables para el manejo del estrés.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/entry.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+<main class="container page">
+  <div class="page-head"><h1>Panel de administración</h1><p class="lead">Gestiona los contenidos y consulta indicadores agregados y anónimos.</p></div>
+  <section class="grid-3" id="stats" aria-label="Indicadores de uso"></section>
+  <section class="stack stack-tight" aria-labelledby="anon-title">
+    <div class="section-head"><h2 id="anon-title">Personas sin cuenta</h2></div>
+    <p class="small muted">Visitas anónimas (un identificador aleatorio por navegador), uso del ejercicio de prueba y conversión a cuenta.</p>
+    <div class="grid-3" id="anon-stats"></div>
+  </section>
+  <section class="card stack">
+    <div class="section-head"><h2>Ejercicios</h2><button class="btn btn-primary btn-sm" id="new-ex" type="button">+ Nuevo ejercicio</button></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>Título</th><th>Categoría</th><th>Formato</th><th>Min</th><th>Estado</th><th></th></tr></thead><tbody id="ex-rows"></tbody></table></div>
+  </section>
+</main>
+</body>
+</html>

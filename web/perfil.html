@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi espacio · Refugio</title>
+  <meta name="description" content="Refugio: recomendaciones saludables para el manejo del estrés.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/entry.js"></script>
+  <script type="module" src="js/profile.js"></script>
+</head>
+<body>
+<main class="container page">
+  <div class="page-head"><h1 id="hello">Mi espacio</h1><p class="lead" id="email"></p></div>
+  <section class="card"><h2>Cómo te has sentido</h2><p class="small muted">Tus últimos registros de ánimo (1 = Agobio, 5 = Calma)</p>
+    <div class="chart" id="mood-chart" role="img" aria-label="Gráfico de estado de ánimo"></div>
+    <p class="small muted" id="mood-summary"></p></section>
+  <section class="stack" aria-labelledby="account-title">
+    <div class="section-head"><h2 id="account-title">Tu cuenta</h2></div>
+    <div class="grid-2 account-grid">
+      <section class="card account-card" aria-labelledby="profile-title"><h3 id="profile-title">Datos personales</h3>
+        <form id="profile-form" novalidate>
+          <div class="field"><label for="profile-name">Nombre</label>
+            <input class="input" id="profile-name" type="text" autocomplete="name" maxlength="80" required></div>
+          <div class="field"><label for="profile-phone">Teléfono <span class="muted small">(opcional)</span></label>
+            <input class="input" id="profile-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="+57 300 123 4567" aria-describedby="profile-phone-hint">
+            <p class="hint" id="profile-phone-hint">Con indicativo del país. Déjalo vacío si no quieres registrarlo.</p></div>
+          <p class="error" id="profile-error" role="alert" aria-live="assertive"></p>
+          <button class="btn btn-primary" id="profile-save" type="submit">Guardar cambios</button>
+        </form></section>
+      <section class="card account-card" aria-labelledby="email-title"><h3 id="email-title">Correo</h3>
+        <p class="small muted">Con este correo inicias sesión.</p>
+        <p class="account-value" id="email-current"></p>
+        <div class="notice notice-warn" id="email-pending" hidden>
+          <p id="email-pending-text"></p>
+          <div class="btn-row"><button class="btn btn-secondary" id="pending-code" type="button">Escribir el código</button>
+            <button class="btn btn-ghost" id="pending-cancel" type="button">Cancelar cambio</button></div>
+        </div>
+        <p class="error" id="email-error" role="alert" aria-live="assertive"></p>
+        <button class="btn btn-ghost" id="change-email" type="button">Cambiar correo</button></section>
+      <section class="card account-card" aria-labelledby="password-title"><h3 id="password-title">Contraseña</h3>
+        <p class="small muted">Te pediremos la actual. Al cambiarla cerramos tus sesiones en otros dispositivos.</p>
+        <button class="btn btn-ghost" id="change-password" type="button">Cambiar contraseña</button></section>
+      <section class="card account-card" aria-labelledby="privacy-title"><h3 id="privacy-title">Privacidad</h3>
+        <p class="small muted">Descarga en un archivo todo lo que tienes en Refugio: perfil, ánimo, diario, favoritos y ejercicios.</p>
+        <button class="btn btn-secondary" id="export" type="button">Descargar mis datos</button>
+        <hr class="divider">
+        <p class="small muted">Eliminar tu cuenta borra para siempre tu diario, tus registros de ánimo y tus favoritos.</p>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="logout" type="button">Cerrar sesión</button>
+          <a class="btn btn-secondary" id="admin-link" href="admin.html" hidden>Panel de administración</a>
+          <button class="btn btn-danger" id="delete" type="button">Eliminar mi cuenta</button>
+        </div></section>
+    </div>
+  </section>
+  <section class="stack"><div class="section-head"><h2>Tus favoritos</h2></div>
+    <div class="grid-3" id="favorites"></div></section>
+</main>
+</body>
+</html>

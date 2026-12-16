@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ejercicios · Refugio</title>
+  <meta name="description" content="Refugio: recomendaciones saludables para el manejo del estrés.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/entry.js"></script>
+  <script type="module" src="js/exercises.js"></script>
+</head>
+<body>
+<main class="container page">
+  <div class="stack" style="gap:28px">
+    <div class="page-head">
+      <h1>Un momento para volver a ti</h1>
+      <p class="lead">Explora ejercicios de respiración, calma y movimiento suave. Elige lo que necesitas hoy, a tu ritmo.</p>
+    </div>
+    <p class="trial-note" id="trial-note" role="status" hidden></p>
+    <section class="feature" id="featured" aria-label="Ejercicio destacado"></section>
+  </div>
+
+  <section class="stack" aria-labelledby="find-title">
+    <div class="section-head"><h2 id="find-title">Encuentra tu pausa</h2><span class="small muted" id="count" aria-live="polite"></span></div>
+    <div class="stack" style="gap:16px">
+      <div class="search"><img class="icon" src="img/icons/search.svg" width="20" height="20" alt="">
+        <label for="q" class="sr-only">Buscar ejercicio</label>
+        <input id="q" type="search" maxlength="80" placeholder="Buscar un ejercicio, por ejemplo: respiración">
+      </div>
+      <div class="filters">
+        <div class="chips" role="group" aria-label="Tipo de ejercicio">
+          <button class="chip active" type="button" data-category="">Todos</button>
+          <button class="chip" type="button" data-category="respiracion">Respiración</button>
+          <button class="chip" type="button" data-category="calma">Calma</button>
+          <button class="chip" type="button" data-category="movimiento">Movimiento suave</button>
+          <button class="chip" type="button" data-category="favoritos">♥ Favoritos</button>
+        </div>
+        <div class="duration-filter">
+          <label for="duration" class="small">Duración</label>
+          <select id="duration" class="select">
+            <option value="">Cualquier duración</option>
+            <option value="3">Hasta 3 min</option>
+            <option value="5">Hasta 5 min</option>
+            <option value="10">Hasta 10 min</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="grid-3" id="list" aria-live="polite"></div>
+    <p class="notice"><img class="icon" src="img/icons/heart-teal.svg" width="20" height="20" alt=""><span><strong>No hay una forma perfecta de hacerlo.</strong> Elige un lugar cómodo, respeta tus límites y detente si algo te incomoda.</span></p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diario de descarga · Refugio</title>
+  <meta name="description" content="Refugio: recomendaciones saludables para el manejo del estrés.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/entry.js"></script>
+  <script type="module" src="js/diary.js"></script>
+</head>
+<body>
+<main class="container page page-diary">
+  <div class="stack">
+    <div class="page-head">
+      <h1>Diario de descarga</h1>
+      <p class="lead">Escúchate, escribe y vuelve a tus reflexiones. Este momento es para ti.</p>
+    </div>
+    <div class="welcome">
+      <div class="welcome-copy">
+        <h2 class="welcome-title">Lo que sientes merece un espacio.</h2>
+        <p class="lead">¿Qué está rondando por tu cabeza en este momento? Escríbelo sin filtrar, a tu ritmo y sin juzgarte.</p>
+      </div>
+      <img src="img/icons/diary-badge.svg" width="104" height="104" alt="">
+    </div>
+  </div>
+
+  <div class="diary-layout">
+    <section class="card editor" aria-labelledby="form-title">
+      <div class="editor-head"><h2 id="form-title"><img class="icon" src="img/icons/notebook.svg" width="24" height="24" alt="">Nueva entrada</h2><span class="tiny" id="save-state">Sin guardar</span></div>
+      <form id="entry-form" novalidate>
+        <div class="date-title">
+          <div class="field"><span class="label">Fecha</span><p class="readonly-value" id="entry-date-text">Hoy</p></div>
+          <div class="field"><label for="entry-title">Título</label><input id="entry-title" class="input" maxlength="120" placeholder="Ponle un título a tu día" required></div>
+        </div>
+        <fieldset class="moods-field">
+          <legend>¿Cómo te sientes ahora?</legend>
+          <div class="mood-options" id="entry-moods"></div>
+        </fieldset>
+        <div>
+          <label for="entry-content">Tu reflexión</label>
+          <div class="reflection">
+            <textarea id="entry-content" class="input" maxlength="5000" placeholder="Siento que hoy…" required></textarea>
+            <span class="char-count" id="chars" aria-live="polite">0 caracteres</span>
+          </div>
+          <p class="hint">No tiene que ser perfecto. Puedes empezar con una sola frase.</p>
+        </div>
+        <div class="help-box"><strong>¿Por dónde empezar?</strong>¿Qué necesito hoy y qué puedo dejar para mañana?</div>
+        <p class="error" id="entry-error" role="alert"></p>
+        <div class="stack stack-tight">
+          <button class="btn btn-primary btn-block" id="entry-save" type="submit">Guardar entrada <img class="icon" src="img/icons/bookmark.svg" width="18" height="18" alt=""></button>
+        </div>
+      </form>
+      <div class="privacy"><img class="icon" src="img/icons/lock-teal.svg" width="18" height="18" alt=""><span><strong>Cuida lo que compartes.</strong> Tus entradas se guardan cifradas y solo tú puedes leerlas. Evita datos sensibles y revisa la <a href="privacidad.html">política de privacidad</a> antes de escribir.</span></div>
+    </section>
+
+    <section class="history" aria-labelledby="list-title">
+      <div class="history-head">
+        <div class="section-head"><h2 id="list-title">Tus entradas</h2><span class="count-badge" id="entry-count">0</span></div>
+        <div class="history-sub">
+          <p class="small muted">Solo tú puedes leerlas. Aquí ves las 5 más recientes.</p>
+          <button class="btn btn-ghost btn-sm" id="filter-toggle" type="button" aria-expanded="false" aria-controls="history-filters"><img class="icon" src="img/icons/search.svg" width="16" height="16" alt="">Filtrar</button>
+        </div>
+      </div>
+      <div class="history-filters" id="history-filters" hidden>
+        <div class="search"><img class="icon" src="img/icons/search.svg" width="18" height="18" alt=""><label for="entry-q" class="sr-only">Buscar en tus entradas</label>
+          <input id="entry-q" type="search" placeholder="Buscar en tus entradas"></div>
+        <div class="row">
+          <label class="sr-only" for="filter-mood">Filtrar por ánimo</label>
+          <select id="filter-mood" class="input select"><option value="">Todos los ánimos</option></select>
+          <label class="sr-only" for="filter-month">Filtrar por mes</label>
+          <input id="filter-month" type="month" class="input">
+        </div>
+      </div>
+      <p class="tiny history-summary">Más recientes primero · <span id="entry-summary">0 entradas</span></p>
+      <div class="entries" id="entries" aria-live="polite"></div>
+      <button class="btn btn-secondary btn-block" id="entries-more" type="button" hidden>Ver más entradas</button>
+      <p class="small muted history-foot">Cada entrada es una forma de escucharte.</p>
+    </section>
+  </div>
+</main>
+</body>
+</html>

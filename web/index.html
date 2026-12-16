@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Refugio</title>
+  <meta name="description" content="Refugio: recomendaciones saludables para el manejo del estrés.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/entry.js"></script>
+  <script type="module" src="js/home.js"></script>
+</head>
+<body>
+<main class="container page page-home">
+  <section class="hero" aria-labelledby="greeting">
+    <h1 id="greeting">Hola, ¿Cómo se siente tu mente hoy?</h1>
+    <p class="lead">Selecciona el estado que mejor represente cómo te sientes en este momento para personalizar tus recomendaciones.</p>
+    <div class="moods" id="moods" role="group" aria-label="Estado de ánimo"></div>
+    <button class="btn btn-dark btn-lg" id="start-breathing" type="button">Iniciar ejercicio de respiración <img class="icon" src="img/icons/arrow-right-white.svg" width="18" height="18" alt=""></button>
+    <div class="reco" id="reco" hidden aria-live="polite"></div>
+  </section>
+
+  <section class="stack" aria-labelledby="tools-title">
+    <div class="section-head"><h2 id="tools-title">Herramientas de Alivio Rápido</h2><a href="ejercicios.html">Ver todas</a></div>
+    <div class="grid-2">
+      <article class="card tool tool-breath">
+        <div><h3 class="tool-title">Respiración 4-7-8</h3><p class="tool-sub">Calma tu sistema nervioso</p></div>
+        <div class="breath-mini" aria-hidden="true"><img src="img/icons/halo-small.svg" width="64" height="64" alt=""><span><img class="icon" src="img/icons/wind-white.svg" width="20" height="20" alt=""></span></div>
+        <button class="btn btn-sky btn-sm btn-block" type="button" data-exercise="Respiración 4-7-8">Comenzar</button>
+      </article>
+      <article class="card tool tool-stretch">
+        <img class="tool-deco" src="img/icons/deco-peach.svg" alt="">
+        <div><h3 class="tool-title">Liberar Tensión</h3><p class="tool-sub">Estiramiento 5 mins</p></div>
+        <div class="tool-foot">
+          <span class="format-tag"><img class="icon" src="img/icons/video.svg" width="12" height="12" alt="">Video</span>
+          <button class="play-btn play-orange play-labeled" type="button" data-exercise="Liberar Tensión"><span>Comenzar</span><img src="img/icons/play-orange.svg" alt=""></button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-bottom">
+    <article class="card quick-diary">
+      <h2 class="card-title"><img class="icon" src="img/icons/book-open-text.svg" width="24" height="24" alt="">Diario de descarga</h2>
+      <p class="kit-intro">¿Qué está rondando por tu cabeza en este momento? Escríbelo sin filtrar.</p>
+      <form id="quick-form">
+        <label for="quick-text">Escribe lo que te pesa</label>
+        <p class="hint quick-help" id="quick-help">Puedes guardarlo en tu diario privado o borrarlo sin guardar, solo para soltarlo.</p>
+        <textarea id="quick-text" class="input quick-text" maxlength="5000" placeholder="Siento que hoy..." aria-describedby="quick-help"></textarea>
+        <div class="quick-actions">
+          <button class="btn btn-ghost btn-sm" id="quick-clear" type="button"><img class="icon" src="img/icons/flame.svg" width="16" height="16" alt="">Borrar sin guardar</button>
+          <button class="btn btn-primary btn-sm" id="quick-save" type="submit"><img class="icon" src="img/icons/bookmark.svg" width="16" height="16" alt="">Guardar en mi diario</button>
+        </div>
+        <p class="small muted quick-note" id="quick-note">Solo tú puedes verlo: se guarda cifrado en tu diario.</p>
+      </form>
+    </article>
+    <article class="card">
+      <h2>Botiquín de Emergencia</h2>
+      <p class="kit-intro">Recursos para calmar el estrés en momentos de alta tensión.</p>
+      <div id="kit" class="kit-list" aria-live="polite"><p class="muted small">Cargando…</p></div>
+    </article>
+  </section>
+</main>
+</body>
+</html>
