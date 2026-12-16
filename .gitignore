@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+backend/data/
+
+# Java
+desktop/build/
+
+# Android
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+mobile/.idea/
+mobile/.kotlin/
+*.iml
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+~$*
+
+# Secretos y registros locales
+.env
+*.log
+
+# Documento IEEE (se entrega en la plataforma, no va al repositorio)
+docs/documento/
+
+# Instrucciones locales del asistente
+CLAUDE.md
