@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Convertido de web/img/guides/tobillos.svg. Los grupos con nombre son las partes que anima GuideMotion.kt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp" android:height="240dp"
+    android:viewportWidth="320" android:viewportHeight="240">
+    <path android:pathData="M16 0h288a16 16 0 0 1 16 16v208a16 16 0 0 1 -16 16h-288a16 16 0 0 1 -16 -16v-208a16 16 0 0 1 16 -16z"
+        android:fillColor="#E6F6F2" />
+    <group android:name="spark" android:pivotX="0" android:pivotY="0">
+        <path android:name="spark"
+            android:pathData="M60 56 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"
+            android:fillColor="#CBD5E1" />
+    </group>
+    <group android:name="spark.b" android:pivotX="0" android:pivotY="0">
+        <path android:name="spark.b"
+            android:pathData="M262 60 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"
+            android:fillColor="#CBD5E1" />
+    </group>
+    <path android:pathData="M258 130 c-6 -8 -18 -4 -14 6 c2 5 9 10 14 14 c5 -4 12 -9 14 -14 c4 -10 -8 -14 -14 -6z"
+        android:fillColor="#F1F5F9"
+        android:strokeColor="#E2E8F0"
+        android:strokeWidth="1.5" />
+    <path android:pathData="M50 214a110 16 0 1 0 220 0a110 16 0 1 0 -220 0z"
+        android:fillColor="#E2E8F0" />
+    <path android:pathData="M122 150h76a6 6 0 0 1 6 6v0a6 6 0 0 1 -6 6h-76a6 6 0 0 1 -6 -6v-0a6 6 0 0 1 6 -6z"
+        android:fillColor="#CBD5E1" />
+    <path android:pathData="M125 160h1a3 3 0 0 1 3 3v48a3 3 0 0 1 -3 3h-1a3 3 0 0 1 -3 -3v-48a3 3 0 0 1 3 -3z"
+        android:fillColor="#94A3B8" />
+    <path android:pathData="M194 160h1a3 3 0 0 1 3 3v48a3 3 0 0 1 -3 3h-1a3 3 0 0 1 -3 -3v-48a3 3 0 0 1 3 -3z"
+        android:fillColor="#94A3B8" />
+    <path android:pathData="M140 172h2a8 8 0 0 1 8 8v20a8 8 0 0 1 -8 8h-2a8 8 0 0 1 -8 -8v-20a8 8 0 0 1 8 -8z"
+        android:fillColor="#1E293B" />
+    <path android:pathData="M178 172h2a8 8 0 0 1 8 8v20a8 8 0 0 1 -8 8h-2a8 8 0 0 1 -8 -8v-20a8 8 0 0 1 8 -8z"
+        android:fillColor="#0F172A" />
+    <group android:name="foot-left" android:pivotX="141" android:pivotY="207">
+        <path android:name="foot-left"
+            android:pathData="M124 211a13 6 0 1 0 26 0a13 6 0 1 0 -26 0z"
+            android:fillColor="#D9A07B" />
+    </group>
+    <group android:name="foot-right" android:pivotX="179" android:pivotY="207">
+        <path android:name="foot-right"
+            android:pathData="M170 211a13 6 0 1 0 26 0a13 6 0 1 0 -26 0z"
+            android:fillColor="#D9A07B" />
+    </group>
+    <group android:translateX="0" android:translateY="-26">
+        <path android:pathData="M124 130 C122 112 140 106 160 106 C180 106 198 112 196 130 L190 150 L130 150 Z"
+            android:fillColor="#D9A07B" />
+        <path android:pathData="M137 110 L146 110 C148 131 172 131 174 110 L183 110 C186 117 189 123 191 129 C188 152 189 176 192 198 L128 198 C131 176 132 152 129 129 C131 123 134 117 137 110 Z"
+            android:fillColor="#14B8A6" />
+        <path android:pathData="M183 110 C186 117 189 123 191 129 C188 152 189 176 192 198 L181 198 C179 172 178 146 179 124 Z"
+            android:fillColor="#0D9488"
+            android:fillAlpha="0.45" android:strokeAlpha="0.45" />
+        <path android:pathData="M159 88h2a7 7 0 0 1 7 7v8a7 7 0 0 1 -7 7h-2a7 7 0 0 1 -7 -7v-8a7 7 0 0 1 7 -7z"
+            android:fillColor="#D9A07B" />
+        <path android:pathData="M145 44a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z"
+            android:fillColor="#94A3B8" />
+        <path android:pathData="M143 74a17 21 0 1 0 34 0a17 21 0 1 0 -34 0z"
+            android:fillColor="#D9A07B" />
+        <path android:pathData="M143 76 C140 56 152 48 166 51 C178 54 180 64 177 70 C170 61 158 60 151 67 C149 80 151 92 147 99 C141 92 143 84 143 76 Z"
+            android:fillColor="#94A3B8" />
+    </group>
+    <path android:pathData="M120 164 C120 152 200 152 200 164 L198 182 C186 188 134 188 122 182 Z"
+        android:fillColor="#1E293B" />
+    <group android:translateX="0" android:translateY="-26">
+        <path android:pathData="M130 124 C122 146 122 170 132 186"
+            android:strokeColor="#D9A07B"
+            android:strokeWidth="13"
+            android:strokeLineCap="round" />
+        <path android:pathData="M190 124 C198 146 198 170 188 186"
+            android:strokeColor="#D9A07B"
+            android:strokeWidth="13"
+            android:strokeLineCap="round" />
+        <path android:pathData="M126 188a8 6 0 1 0 16 0a8 6 0 1 0 -16 0z"
+            android:fillColor="#D9A07B" />
+        <path android:pathData="M178 188a8 6 0 1 0 16 0a8 6 0 1 0 -16 0z"
+            android:fillColor="#D9A07B" />
+    </group>
+    <group android:name="circle-cue" android:pivotX="0" android:pivotY="0">
+        <path android:name="circle-cue"
+            android:pathData="M154 208L153.98 208.89L153.91 209.78L153.79 210.66L153.73 210.98M152.15 215.71L152.15 215.72L151.72 216.5L151.26 217.26L150.75 217.99L150.56 218.25M147.01 221.74L146.99 221.75L146.26 222.26L145.5 222.72L144.72 223.15L144.44 223.28M139.69 224.79L139.66 224.79L138.78 224.91L137.89 224.98L137 225L136.7 224.99M131.79 224.18L131.75 224.17L130.91 223.87L130.09 223.53L129.28 223.15L129.03 223.01M125.02 220.06L124.98 220.02L124.37 219.38L123.79 218.7L123.25 217.99L123.09 217.76M120.85 213.31L120.83 213.25L120.58 212.4L120.37 211.53L120.21 210.66L120.17 210.39M120.2 205.41L120.21 205.34L120.37 204.47L120.58 203.6L120.83 202.75L120.92 202.5M123.2 198.07L123.25 198.01L123.79 197.3L124.37 196.62L124.98 195.98L125.16 195.81M129.2 192.9L129.28 192.85L130.09 192.47L130.91 192.13L131.75 191.83L131.98 191.76M136.9 191L137 191L137.89 191.02L138.78 191.09L139.66 191.21L139.88 191.25M144.62 192.8L144.72 192.85L145.5 193.28L146.26 193.74L146.99 194.25L147.17 194.38M150.68 197.91L150.75 198.01L151.26 198.74L151.72 199.5L152.15 200.28L152.24 200.47M153.77 205.21L153.79 205.34L153.91 206.22L153.98 207.11L154 208"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="2.5"
+            android:fillAlpha="0.7" android:strokeAlpha="0.7" />
+        <path android:name="circle-cue"
+            android:pathData="M147 189 L154 195 L146 199"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+    <group android:name="circle-cue" android:pivotX="0" android:pivotY="0">
+        <path android:name="circle-cue"
+            android:pathData="M200 208L199.98 208.89L199.91 209.78L199.79 210.66L199.73 210.98M198.15 215.71L198.15 215.72L197.72 216.5L197.26 217.26L196.75 217.99L196.56 218.25M193.01 221.74L192.99 221.75L192.26 222.26L191.5 222.72L190.72 223.15L190.44 223.28M185.69 224.79L185.66 224.79L184.78 224.91L183.89 224.98L183 225L182.7 224.99M177.79 224.18L177.75 224.17L176.91 223.87L176.09 223.53L175.28 223.15L175.03 223.01M171.02 220.06L170.98 220.02L170.37 219.38L169.79 218.7L169.25 217.99L169.09 217.76M166.85 213.31L166.83 213.25L166.58 212.4L166.37 211.53L166.21 210.66L166.17 210.39M166.2 205.41L166.21 205.34L166.37 204.47L166.58 203.6L166.83 202.75L166.92 202.5M169.2 198.07L169.25 198.01L169.79 197.3L170.37 196.62L170.98 195.98L171.16 195.81M175.2 192.9L175.28 192.85L176.09 192.47L176.91 192.13L177.75 191.83L177.98 191.76M182.9 191L183 191L183.89 191.02L184.78 191.09L185.66 191.21L185.88 191.25M190.62 192.8L190.72 192.85L191.5 193.28L192.26 193.74L192.99 194.25L193.17 194.38M196.68 197.91L196.75 198.01L197.26 198.74L197.72 199.5L198.15 200.28L198.24 200.47M199.77 205.21L199.79 205.34L199.91 206.22L199.98 207.11L200 208"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="2.5"
+            android:fillAlpha="0.7" android:strokeAlpha="0.7" />
+        <path android:name="circle-cue"
+            android:pathData="M173 189 L166 195 L174 199"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
