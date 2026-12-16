@@ -9,7 +9,7 @@ Estructura basada en ISO/IEC/IEEE 29119-3 (documentación de pruebas).
 | API REST (FastAPI) | Autenticación, ejercicios, recomendaciones, ánimo, diario cifrado, favoritos, recursos, administración, visitantes anónimos con ejercicio de prueba (RF6), cabeceras de seguridad y caché |
 | Sitio web | Las 5 pantallas del diseño (Inicio, Ejercicios, Diario, Iniciar sesión, Crear cuenta) más Mi espacio y Administración |
 | Escritorio (Java) | Lector JSON, modelos, exportación CSV, validación del formulario, cliente HTTP, integración con la API |
-| Móvil (Kotlin) | Modelos y conversión JSON, patrones de respiración, validaciones de formularios |
+| Móvil (Kotlin) | Modelos y conversión JSON, validaciones de formularios y de cuenta, historial del diario de 5 en 5, reproductor (duraciones y aclaración de pasos), movimiento de las guías, transición de entrada y regresión de los defectos D-21 a D-23 |
 
 Fuera de alcance: pruebas de carga, pruebas con usuarios reales y pruebas en dispositivos iOS.
 
@@ -70,10 +70,20 @@ La lista completa con su resultado está en `pytest-casos.txt`. Casos principale
 | CP-55 a CP-72 | RF1 / RNF3 (RC-17) | Mi espacio: editar nombre y teléfono (E.164), cambiar contraseña y correo con código de 6 dígitos (incorrecto, vencido, 5 intentos, reenvío 1/min, cancelar, correo tomado), exportar solo mis datos, rutas con sesión, SMTP con falla controlada y migración sin pérdida de datos | Partición, valores límite, transición de estados, seguridad | Ver `tests/test_account.py` (Santiago) |
 | CP-73 | RF1 (RC-17) | El token nuevo tras cambiar contraseña o correo respeta "Recordar sesión" (`remember`) | Partición | 30 días con `remember: true`; 8 horas sin él |
 
-## 5. Casos de escritorio (13) y móvil (12)
+## 5. Casos de escritorio (13) y móvil (48)
 
 - Escritorio: CP-D01 a CP-D13 en `desktop/src/test/.../DesktopTestSuite.java`. Se ejecutan con `desktop/build.sh` (13/13 aprobados; CP-D13 corre contra la API real).
-- Móvil: CP-M01 a CP-M12 en `mobile/app/src/test/`. Se ejecutan en Android Studio o con `./gradlew test`.
+- Móvil: 48 casos en `mobile/app/src/test/java/co/edu/cun/refugio/data/`, de CP-M01 a CP-M43 y de CP-QA01 a CP-QA05. Se ejecutan con `./gradlew test` (48/48 aprobados). Por grupo:
+  - Modelos y conversión JSON: CP-M01 a CP-M07 (`ModelsTest.kt`).
+  - Validaciones de formularios y fecha automática del diario: CP-M08 a CP-M13 (`ValidationTest.kt`).
+  - Historial del diario de 5 en 5: CP-M14 a CP-M17 (`DiaryPagingTest.kt`).
+  - Reproductor: pasos, duraciones y elección de guías: CP-M18 a CP-M25 (`StepsTest.kt`).
+  - Inicio y textos: CP-M26 a CP-M28 (`HomeAndTextsTest.kt`).
+  - Movimiento de las guías visuales: CP-M29 a CP-M33 (`GuideMotionTest.kt`).
+  - Transición de entrada: CP-M34 a CP-M36 (`EntranceTest.kt`).
+  - Cuenta en Mi espacio: CP-M37 a CP-M43 (`AccountValidationTest.kt`).
+  - Regresión QA (D-21 a D-23): dirección del servidor inválida, servidor caído, favoritos idempotentes y límites de nombre y título: CP-QA01 a CP-QA05 (`QaRegressionTest.kt`).
+- Capturas de la app móvil en `docs/pruebas/capturas/movil/`.
 
 ## 6. Pruebas de sistema (web)
 
@@ -98,4 +108,4 @@ Capturas en `docs/pruebas/capturas/`. Consola del navegador sin errores.
 | Escritorio | 13 | 13 | — |
 | Web (unitarias) | 30 | 30 | Lógica sin DOM (`node --test`) |
 | Web (sistema) | 8 | 8 | — |
-| Móvil | 12 | Se ejecutan en Android Studio | — |
+| Móvil | 48 | 48 | — |
