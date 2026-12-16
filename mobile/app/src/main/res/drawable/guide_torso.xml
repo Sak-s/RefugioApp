@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Convertido de web/img/guides/torso.svg. Los grupos con nombre son las partes que anima GuideMotion.kt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp" android:height="240dp"
+    android:viewportWidth="320" android:viewportHeight="240">
+    <path android:pathData="M16 0h288a16 16 0 0 1 16 16v208a16 16 0 0 1 -16 16h-288a16 16 0 0 1 -16 -16v-208a16 16 0 0 1 16 -16z"
+        android:fillColor="#E6F6F2" />
+    <group android:name="spark" android:pivotX="0" android:pivotY="0">
+        <path android:name="spark"
+            android:pathData="M56 70 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"
+            android:fillColor="#CBD5E1" />
+    </group>
+    <group android:name="spark.b" android:pivotX="0" android:pivotY="0">
+        <path android:name="spark.b"
+            android:pathData="M266 140 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"
+            android:fillColor="#CBD5E1" />
+    </group>
+    <path android:pathData="M58 160 c-6 -8 -18 -4 -14 6 c2 5 9 10 14 14 c5 -4 12 -9 14 -14 c4 -10 -8 -14 -14 -6z"
+        android:fillColor="#F1F5F9"
+        android:strokeColor="#E2E8F0"
+        android:strokeWidth="1.5" />
+    <path android:pathData="M32 214a128 16 0 1 0 256 0a128 16 0 1 0 -256 0z"
+        android:fillColor="#E2E8F0" />
+    <path android:pathData="M160 194 C128 182 92 182 80 196 C72 207 82 220 104 220 L160 216 Z"
+        android:fillColor="#1E293B" />
+    <path android:pathData="M160 194 C192 182 228 182 240 196 C248 207 238 220 216 220 L160 216 Z"
+        android:fillColor="#0F172A" />
+    <path android:pathData="M146 210 C152 200 170 198 180 204 C176 212 160 216 146 214 Z"
+        android:fillColor="#6B4226" />
+    <group android:name="twist" android:pivotX="160" android:pivotY="196">
+        <path android:name="twist"
+            android:pathData="M130 124 C120 142 115 160 112 174 L88 192"
+            android:strokeColor="#6B4226"
+            android:strokeWidth="13"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path android:name="twist"
+            android:pathData="M190 124 C200 142 205 160 208 174 L232 192"
+            android:strokeColor="#6B4226"
+            android:strokeWidth="13"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path android:name="twist"
+            android:pathData="M74 194a10 6 0 1 0 20 0a10 6 0 1 0 -20 0z"
+            android:fillColor="#6B4226" />
+        <path android:name="twist"
+            android:pathData="M226 194a10 6 0 1 0 20 0a10 6 0 1 0 -20 0z"
+            android:fillColor="#6B4226" />
+        <group android:name="twist/chest" android:pivotX="160" android:pivotY="196">
+            <path android:name="twist/chest"
+                android:pathData="M124 130 C122 112 140 106 160 106 C180 106 198 112 196 130 L190 150 L130 150 Z"
+                android:fillColor="#6B4226" />
+            <path android:name="twist/chest"
+                android:pathData="M137 110 L146 110 C148 131 172 131 174 110 L183 110 C186 117 189 123 191 129 C188 152 189 176 192 198 L128 198 C131 176 132 152 129 129 C131 123 134 117 137 110 Z"
+                android:fillColor="#14B8A6" />
+            <path android:name="twist/chest"
+                android:pathData="M183 110 C186 117 189 123 191 129 C188 152 189 176 192 198 L181 198 C179 172 178 146 179 124 Z"
+                android:fillColor="#0D9488"
+                android:fillAlpha="0.45" android:strokeAlpha="0.45" />
+        </group>
+        <path android:name="twist"
+            android:pathData="M159 88h2a7 7 0 0 1 7 7v8a7 7 0 0 1 -7 7h-2a7 7 0 0 1 -7 -7v-8a7 7 0 0 1 7 -7z"
+            android:fillColor="#6B4226" />
+        <path android:name="twist"
+            android:pathData="M143 74a17 21 0 1 0 34 0a17 21 0 1 0 -34 0z"
+            android:fillColor="#6B4226" />
+        <path android:name="twist"
+            android:pathData="M143 70 C142 54 151 48 160 48 C170 48 178 54 177 70 C173 63 167 60 160 60 C153 60 147 63 143 70 Z"
+            android:fillColor="#111827" />
+    </group>
+    <group android:name="ring" android:pivotX="160" android:pivotY="170">
+        <path android:name="ring"
+            android:pathData="M118 172 C118 186 202 186 202 172"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round" />
+        <path android:name="ring"
+            android:pathData="M194 180 L203 172 L206 183"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path android:name="ring"
+            android:pathData="M202 166L201.85 165.12L201.39 164.29L201.28 164.17M196.18 161.15L195.18 160.8L194.28 160.54M188.44 159.17L186.47 158.83M180.52 158.04L178.53 157.83M172.55 157.37L172.43 157.36L170.55 157.26M164.55 157.05L163.15 157.02L162.55 157.02M156.56 157.03L154.56 157.07M148.56 157.31L147.57 157.36L146.56 157.43M140.59 157.92L138.85 158.1L138.6 158.13M132.66 158.98L131.12 159.25L130.69 159.34M124.87 160.79L124.82 160.8L123.1 161.41L122.99 161.46M118.26 164.93L118.15 165.12L118 166"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:fillAlpha="0.6" android:strokeAlpha="0.6" />
+    </group>
+</vector>

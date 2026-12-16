@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Convertido de web/img/guides/respiracion.svg. Los grupos con nombre son las partes que anima GuideMotion.kt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp" android:height="240dp"
+    android:viewportWidth="320" android:viewportHeight="240">
+    <path android:pathData="M16 0h288a16 16 0 0 1 16 16v208a16 16 0 0 1 -16 16h-288a16 16 0 0 1 -16 -16v-208a16 16 0 0 1 16 -16z"
+        android:fillColor="#E6F6F2" />
+    <group android:name="resp-spark" android:pivotX="0" android:pivotY="0">
+        <path android:name="resp-spark"
+            android:pathData="M58 46 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"
+            android:fillColor="#CBD5E1" />
+    </group>
+    <group android:name="resp-spark.b" android:pivotX="0" android:pivotY="0">
+        <path android:name="resp-spark.b"
+            android:pathData="M262 120 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"
+            android:fillColor="#CBD5E1" />
+    </group>
+    <group android:name="resp-spark" android:pivotX="0" android:pivotY="0">
+        <path android:name="resp-spark"
+            android:pathData="M244 98 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z"
+            android:fillColor="#CBD5E1" />
+    </group>
+    <path android:pathData="M256 162 c-6 -8 -18 -4 -14 6 c2 5 9 10 14 14 c5 -4 12 -9 14 -14 c4 -10 -8 -14 -14 -6z"
+        android:fillColor="#F1F5F9"
+        android:strokeColor="#E2E8F0"
+        android:strokeWidth="1.5" />
+    <path android:pathData="M32 214a128 16 0 1 0 256 0a128 16 0 1 0 -256 0z"
+        android:fillColor="#E2E8F0" />
+    <path android:pathData="M246 200h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2z"
+        android:fillColor="#1E293B" />
+    <group android:name="resp-flame" android:pivotX="252" android:pivotY="196">
+        <path android:name="resp-flame"
+            android:pathData="M252 186 c4 5 5 9 0 13 c-5 -4 -4 -8 0 -13z"
+            android:fillColor="#F43F5E" />
+    </group>
+    <path android:pathData="M160 194 C128 182 92 182 80 196 C72 207 82 220 104 220 L160 216 Z"
+        android:fillColor="#1E293B" />
+    <path android:pathData="M160 194 C192 182 228 182 240 196 C248 207 238 220 216 220 L160 216 Z"
+        android:fillColor="#0F172A" />
+    <path android:pathData="M146 210 C152 200 170 198 180 204 C176 212 160 216 146 214 Z"
+        android:fillColor="#E8A598" />
+    <group android:name="resp-upper" android:pivotX="0" android:pivotY="0">
+        <path android:name="resp-upper"
+            android:pathData="M130 124 C120 142 115 160 112 174 L88 192"
+            android:strokeColor="#E8A598"
+            android:strokeWidth="13"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path android:name="resp-upper"
+            android:pathData="M190 124 C200 142 205 160 208 174 L232 192"
+            android:strokeColor="#E8A598"
+            android:strokeWidth="13"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path android:name="resp-upper"
+            android:pathData="M74 194a10 6 0 1 0 20 0a10 6 0 1 0 -20 0z"
+            android:fillColor="#E8A598" />
+        <path android:name="resp-upper"
+            android:pathData="M226 194a10 6 0 1 0 20 0a10 6 0 1 0 -20 0z"
+            android:fillColor="#E8A598" />
+        <group android:name="resp-upper/resp-chest" android:pivotX="160" android:pivotY="196">
+            <path android:name="resp-upper/resp-chest"
+                android:pathData="M124 130 C122 112 140 106 160 106 C180 106 198 112 196 130 L190 150 L130 150 Z"
+                android:fillColor="#E8A598" />
+            <path android:name="resp-upper/resp-chest"
+                android:pathData="M137 110 L146 110 C148 131 172 131 174 110 L183 110 C186 117 189 123 191 129 C188 152 189 176 192 198 L128 198 C131 176 132 152 129 129 C131 123 134 117 137 110 Z"
+                android:fillColor="#14B8A6" />
+            <path android:name="resp-upper/resp-chest"
+                android:pathData="M183 110 C186 117 189 123 191 129 C188 152 189 176 192 198 L181 198 C179 172 178 146 179 124 Z"
+                android:fillColor="#0D9488"
+                android:fillAlpha="0.45" android:strokeAlpha="0.45" />
+        </group>
+        <path android:name="resp-upper"
+            android:pathData="M159 88h2a7 7 0 0 1 7 7v8a7 7 0 0 1 -7 7h-2a7 7 0 0 1 -7 -7v-8a7 7 0 0 1 7 -7z"
+            android:fillColor="#E8A598" />
+        <path android:name="resp-upper"
+            android:pathData="M145 44a11 11 0 1 0 22 0a11 11 0 1 0 -22 0z"
+            android:fillColor="#0F172A" />
+        <path android:name="resp-upper"
+            android:pathData="M143 74a17 21 0 1 0 34 0a17 21 0 1 0 -34 0z"
+            android:fillColor="#E8A598" />
+        <path android:name="resp-upper"
+            android:pathData="M143 76 C140 56 152 48 166 51 C178 54 180 64 177 70 C170 61 158 60 151 67 C149 80 151 92 147 99 C141 92 143 84 143 76 Z"
+            android:fillColor="#0F172A" />
+    </group>
+    <group android:name="resp-cue.resp-in" android:pivotX="0" android:pivotY="0">
+        <path android:name="resp-cue.resp-in"
+            android:pathData="M108 50 C122 54 134 64 140 74"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round" />
+        <path android:name="resp-cue.resp-in"
+            android:pathData="M131 74 L141 75 L139 65"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+    <group android:name="resp-cue.resp-out" android:pivotX="0" android:pivotY="0">
+        <path android:name="resp-cue.resp-out"
+            android:pathData="M180 90 C192 94 202 100 210 108"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round" />
+        <path android:name="resp-cue.resp-out"
+            android:pathData="M200 109 L211 109 L209 98"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+    <group android:name="resp-cue.resp-hold" android:pivotX="0" android:pivotY="0">
+        <path android:name="resp-cue.resp-hold"
+            android:pathData="M193 62a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z"
+            android:fillColor="#FFFFFF"
+            android:strokeColor="#99F6E4"
+            android:strokeWidth="2" />
+        <path android:name="resp-cue.resp-hold"
+            android:pathData="M202.5 56h0.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1 -1.5 1.5h-0.5a1.5 1.5 0 0 1 -1.5 -1.5v-9a1.5 1.5 0 0 1 1.5 -1.5z"
+            android:fillColor="#0D9488" />
+        <path android:name="resp-cue.resp-hold"
+            android:pathData="M209 56h0.5a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1 -1.5 1.5h-0.5a1.5 1.5 0 0 1 -1.5 -1.5v-9a1.5 1.5 0 0 1 1.5 -1.5z"
+            android:fillColor="#0D9488" />
+    </group>
+    <group android:name="resp-cue.resp-expand" android:pivotX="0" android:pivotY="0">
+        <path android:name="resp-cue.resp-expand"
+            android:pathData="M118 150 L104 150"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3"
+            android:strokeLineCap="round" />
+        <path android:name="resp-cue.resp-expand"
+            android:pathData="M110 144 L103 150 L110 156"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+    <group android:name="resp-cue.resp-expand" android:pivotX="0" android:pivotY="0">
+        <path android:name="resp-cue.resp-expand"
+            android:pathData="M202 150 L216 150"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3"
+            android:strokeLineCap="round" />
+        <path android:name="resp-cue.resp-expand"
+            android:pathData="M210 144 L217 150 L210 156"
+            android:strokeColor="#0D9488"
+            android:strokeWidth="3"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

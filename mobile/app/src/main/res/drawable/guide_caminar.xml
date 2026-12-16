@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Convertido de web/img/guides/caminar.svg. Los grupos con nombre son las partes que anima GuideMotion.kt. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp" android:height="240dp"
+    android:viewportWidth="320" android:viewportHeight="240">
+    <path android:pathData="M16 0h288a16 16 0 0 1 16 16v208a16 16 0 0 1 -16 16h-288a16 16 0 0 1 -16 -16v-208a16 16 0 0 1 16 -16z"
+        android:fillColor="#E6F6F2" />
+    <group android:name="spark" android:pivotX="0" android:pivotY="0">
+        <path android:name="spark"
+            android:pathData="M62 52 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"
+            android:fillColor="#CBD5E1" />
+    </group>
+    <group android:name="spark.b" android:pivotX="0" android:pivotY="0">
+        <path android:name="spark.b"
+            android:pathData="M262 70 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"
+            android:fillColor="#CBD5E1" />
+    </group>
+    <path android:pathData="M70 150 c-6 -8 -18 -4 -14 6 c2 5 9 10 14 14 c5 -4 12 -9 14 -14 c4 -10 -8 -14 -14 -6z"
+        android:fillColor="#F1F5F9"
+        android:strokeColor="#E2E8F0"
+        android:strokeWidth="1.5" />
+    <path android:pathData="M90 214a80 11 0 1 0 160 0a80 11 0 1 0 -160 0z"
+        android:fillColor="#E2E8F0" />
+    <group android:name="print.p0" android:pivotX="0" android:pivotY="0">
+        <path android:name="print.p0"
+            android:pathData="M207 218a7 3.5 0 1 0 14 0a7 3.5 0 1 0 -14 0z"
+            android:fillColor="#94A3B8" />
+    </group>
+    <group android:name="print.p1" android:pivotX="0" android:pivotY="0">
+        <path android:name="print.p1"
+            android:pathData="M233 212a7 3.5 0 1 0 14 0a7 3.5 0 1 0 -14 0z"
+            android:fillColor="#94A3B8" />
+    </group>
+    <group android:name="print.p2" android:pivotX="0" android:pivotY="0">
+        <path android:name="print.p2"
+            android:pathData="M259 218a7 3.5 0 1 0 14 0a7 3.5 0 1 0 -14 0z"
+            android:fillColor="#94A3B8" />
+    </group>
+    <path android:pathData="M212 196 H276"
+        android:strokeColor="#0D9488"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <path android:pathData="M268 189 L277 196 L268 203"
+        android:strokeColor="#0D9488"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <group android:name="walker" android:pivotX="0" android:pivotY="0">
+        <group android:name="walker/arm-back" android:pivotX="168" android:pivotY="90">
+            <path android:name="walker/arm-back"
+                android:pathData="M168 90 L166 132"
+                android:fillColor="#000000"
+                android:strokeColor="#7E4F31"
+                android:strokeWidth="11"
+                android:strokeLineCap="round" />
+            <path android:name="walker/arm-back"
+                android:pathData="M160 136a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z"
+                android:fillColor="#7E4F31" />
+        </group>
+        <group android:name="walker/leg-back" android:pivotX="168" android:pivotY="146">
+            <path android:name="walker/leg-back"
+                android:pathData="M168 146 L170 204"
+                android:fillColor="#000000"
+                android:strokeColor="#0F172A"
+                android:strokeWidth="17"
+                android:strokeLineCap="round" />
+            <path android:name="walker/leg-back"
+                android:pathData="M165 210a12 5 0 1 0 24 0a12 5 0 1 0 -24 0z"
+                android:fillColor="#334155" />
+        </group>
+        <path android:name="walker"
+            android:pathData="M162 134h12a8 8 0 0 1 8 8v2a8 8 0 0 1 -8 8h-12a8 8 0 0 1 -8 -8v-2a8 8 0 0 1 8 -8z"
+            android:fillColor="#1E293B" />
+        <group android:name="walker/leg-front" android:pivotX="168" android:pivotY="146">
+            <path android:name="walker/leg-front"
+                android:pathData="M168 146 L170 204"
+                android:fillColor="#000000"
+                android:strokeColor="#1E293B"
+                android:strokeWidth="17"
+                android:strokeLineCap="round" />
+            <path android:name="walker/leg-front"
+                android:pathData="M165 210a12 5 0 1 0 24 0a12 5 0 1 0 -24 0z"
+                android:fillColor="#334155" />
+        </group>
+        <path android:name="walker"
+            android:pathData="M156 82 C151 100 151 120 154 142 L183 142 C185 120 185 100 179 82 Z"
+            android:fillColor="#14B8A6" />
+        <path android:name="walker"
+            android:pathData="M176 84 C181 102 182 122 183 142 L176 142 C176 120 175 100 172 86 Z"
+            android:fillColor="#0D9488"
+            android:fillAlpha="0.45" android:strokeAlpha="0.45" />
+        <path android:name="walker"
+            android:pathData="M167 64h1a6 6 0 0 1 6 6v10a6 6 0 0 1 -6 6h-1a6 6 0 0 1 -6 -6v-10a6 6 0 0 1 6 -6z"
+            android:fillColor="#A0663F" />
+        <path android:name="walker"
+            android:pathData="M156 52 C150 62 150 78 148 92 C146 98 150 100 153 96 C156 84 158 70 162 60 Z"
+            android:fillColor="#1E1B18" />
+        <path android:name="walker"
+            android:pathData="M155 50a15 18 0 1 0 30 0a15 18 0 1 0 -30 0z"
+            android:fillColor="#A0663F" />
+        <path android:name="walker"
+            android:pathData="M155 52 C154 38 164 31 174 33 C182 35 186 41 185 47 C178 42 168 42 162 48 C160 52 159 58 157 62 Z"
+            android:fillColor="#1E1B18" />
+        <group android:name="walker/arm-front" android:pivotX="168" android:pivotY="90">
+            <path android:name="walker/arm-front"
+                android:pathData="M168 90 L166 132"
+                android:fillColor="#000000"
+                android:strokeColor="#A0663F"
+                android:strokeWidth="11"
+                android:strokeLineCap="round" />
+            <path android:name="walker/arm-front"
+                android:pathData="M160 136a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z"
+                android:fillColor="#A0663F" />
+        </group>
+    </group>
+</vector>
