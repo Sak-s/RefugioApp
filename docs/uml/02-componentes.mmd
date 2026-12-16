@@ -1,0 +1,21 @@
+flowchart TB
+    subgraph Clientes
+        W["🌐 Sitio web<br/>HTML5 · CSS · JavaScript (ES Modules)"]
+        D["🖥️ App de escritorio<br/>Java 17 · Swing · .jar"]
+        M["📱 App móvil<br/>Kotlin · Jetpack Compose · .apk"]
+    end
+    subgraph Servidor["API Refugio (Python 3 · FastAPI)"]
+        R["Routers<br/>auth · exercises · moods · diary · favorites · resources · admin · anonymous"]
+        SV["Servicios<br/>recomendaciones · búsqueda sin tildes · visitantes anónimos · fecha local"]
+        SE["Seguridad<br/>bcrypt · JWT · Fernet · límite de intentos y de solicitudes · cabeceras · auditoría"]
+        ORM["SQLAlchemy ORM"]
+    end
+    DB[("PostgreSQL<br/>base refugio")]
+    LOG[["audit.log"]]
+    W -- "HTTP/JSON + Bearer JWT" --> R
+    D -- "HTTP/JSON + Bearer JWT" --> R
+    M -- "HTTP/JSON + Bearer JWT" --> R
+    R --> SV --> ORM
+    R --> SE
+    R --> ORM --> DB
+    SE --> LOG

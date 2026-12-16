@@ -1,0 +1,11 @@
+flowchart LR
+    subgraph PC["💻 Computador del equipo / servidor"]
+        UV["uvicorn :8000<br/>FastAPI + archivos web"]
+        DBF[("PostgreSQL :5432<br/>base refugio")]
+        K[["data/jwt.key · fernet.key"]]
+        UV -- "psycopg" --- DBF
+        UV --- K
+    end
+    NAV["Navegador<br/>Chrome · Edge · Firefox · Safari"] -- "http://localhost:8000" --> UV
+    JAR["JVM 17+<br/>refugio-desktop.jar"] -- "http://localhost:8000/api" --> UV
+    AND["Android 8.0+<br/>Refugio.apk"] -- "http://10.0.2.2:8000 (emulador)<br/>http://IP-LAN:8000 (celular)" --> UV

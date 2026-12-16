@@ -1,0 +1,34 @@
+_______________ coverage: platform darwin, python 3.14.3-final-0 _______________
+Name                        Stmts   Miss  Cover
+-----------------------------------------------
+app/__init__.py                 0      0   100%
+app/config.py                  38      2    95%
+app/database.py                25      1    96%
+app/deps.py                    42      2    95%
+app/main.py                    73      0   100%
+app/migrations.py              19      0   100%
+app/models.py                  88      0   100%
+app/routers/__init__.py         0      0   100%
+app/routers/account.py         46      0   100%
+app/routers/admin.py           17      0   100%
+app/routers/anonymous.py       29      0   100%
+app/routers/auth.py            66      0   100%
+app/routers/diary.py           57      0   100%
+app/routers/exercises.py       49      0   100%
+app/routers/favorites.py       29      0   100%
+app/routers/moods.py           18      0   100%
+app/routers/resources.py       11      0   100%
+app/schemas.py                174      0   100%
+app/security.py                77      2    97%
+app/seed.py                    14      0   100%
+app/services/__init__.py        0      0   100%
+app/services/account.py        93      1    99%
+app/services/anonymous.py      36      3    92%
+app/services/clock.py           6      0   100%
+app/services/exercises.py      43      0   100%
+app/services/mailer.py         57      0   100%
+app/services/text.py            8      0   100%
+-----------------------------------------------
+TOTAL                        1115     11    99%
+Coverage HTML written to dir ../docs/pruebas/cobertura-html
+============================= 92 passed in 58.43s ==============================

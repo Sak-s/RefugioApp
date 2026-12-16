@@ -1,0 +1,38 @@
+{
+  "API (Python)": {
+    "archivos": 24,
+    "funciones": 121,
+    "nloc_en_funciones": 762,
+    "ccn_promedio": 2.16,
+    "ccn_maximo": 7,
+    "funciones_sobre_limite": 0,
+    "nloc_promedio_por_funcion": 6.3
+  },
+  "Sitio web (JavaScript)": {
+    "archivos": 22,
+    "funciones": 303,
+    "nloc_en_funciones": 1767,
+    "ccn_promedio": 2.08,
+    "ccn_maximo": 9,
+    "funciones_sobre_limite": 0,
+    "nloc_promedio_por_funcion": 5.8
+  },
+  "Escritorio (Java)": {
+    "archivos": 14,
+    "funciones": 105,
+    "nloc_en_funciones": 903,
+    "ccn_promedio": 2.06,
+    "ccn_maximo": 8,
+    "funciones_sobre_limite": 0,
+    "nloc_promedio_por_funcion": 8.6
+  },
+  "Móvil (Kotlin)": {
+    "archivos": 14,
+    "funciones": 97,
+    "nloc_en_funciones": 864,
+    "ccn_promedio": 1.74,
+    "ccn_maximo": 6,
+    "funciones_sobre_limite": 0,
+    "nloc_promedio_por_funcion": 8.9
+  }
+}

@@ -1,0 +1,26 @@
+sequenceDiagram
+    autonumber
+    actor P as Usuario
+    participant C as Cliente (web / móvil)
+    participant A as API FastAPI
+    participant S as security.py
+    participant DB as PostgreSQL
+    P->>C: Escribe correo y contraseña
+    C->>A: POST /api/auth/login
+    A->>S: login_limiter.is_blocked(correo)
+    A->>DB: SELECT usuario
+    A->>S: verify_password (bcrypt)
+    S-->>A: válida
+    A->>S: create_access_token (JWT)
+    A-->>C: 200 {access_token, user}
+    P->>C: Escribe entrada del diario y pulsa Guardar
+    C->>C: Valida campos (título, texto)
+    C->>A: POST /api/diary sin fecha (Bearer JWT)
+    A->>S: decode_access_token
+    A->>A: Valida con Pydantic (DiaryIn)
+    A->>A: Fecha = hoy (America/Bogota)
+    A->>S: encrypt_text(título, reflexión) Fernet
+    A->>DB: INSERT diary_entries (cifrado)
+    A-->>C: 201 entrada descifrada solo para su dueño
+    C-->>P: "Entrada guardada"
+    Note over C,A: Las entradas no se editan (PUT responde 405).<br/>Solo se eliminan con DELETE /api/diary/{id}

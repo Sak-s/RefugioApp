@@ -1,0 +1,83 @@
+classDiagram
+    direction LR
+    class User {
+        +int id
+        +str name
+        +str email
+        +str password_hash
+        +str role
+        +datetime consent_at
+    }
+    class Exercise {
+        +int id
+        +str title
+        +str description
+        +str category
+        +str format
+        +int duration_min
+        +str steps
+        +str breathing_pattern
+        +bool featured
+        +bool active
+        +date reviewed_at
+    }
+    class MoodLog {
+        +int id
+        +int level
+        +datetime created_at
+    }
+    class DiaryEntry {
+        +int id
+        +date entry_date
+        +int mood
+        +str title_encrypted
+        +str content_encrypted
+    }
+    class Favorite {
+        +int id
+    }
+    class ExerciseCompletion {
+        +int id
+        +datetime created_at
+    }
+    class PasswordReset {
+        +str token_hash
+        +datetime expires_at
+        +bool used
+    }
+    class AnonymousVisitor {
+        +int id
+        +str anon_id
+        +datetime first_seen_at
+        +datetime trial_used_at
+        +datetime converted_at
+    }
+    class LoginAttemptLimiter {
+        +is_blocked(key) bool
+        +register_failure(key)
+        +reset(key)
+    }
+    class RequestRateLimiter {
+        +allow(key) bool
+    }
+    class AnonymousService {
+        +get_or_create(db, anon_id) AnonymousVisitor
+        +mark_converted(db, anon_id)
+        +anonymous_stats(db) dict
+    }
+    class ExerciseService {
+        +search(db, query, category, max_duration) list
+        +recommend(db, mood, favorites) tuple
+        +to_out(exercise) ExerciseOut
+    }
+    User "1" --> "*" MoodLog
+    User "1" --> "*" DiaryEntry
+    User "1" --> "*" Favorite
+    User "1" --> "*" ExerciseCompletion
+    User "1" --> "*" PasswordReset
+    Exercise "1" --> "*" Favorite
+    Exercise "1" --> "*" ExerciseCompletion
+    ExerciseService ..> Exercise
+    ExerciseService ..> Favorite
+    LoginAttemptLimiter <|-- RequestRateLimiter
+    AnonymousService ..> AnonymousVisitor

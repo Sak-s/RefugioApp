@@ -1,0 +1,22 @@
+flowchart LR
+    U(("👤 Usuario")):::actor
+    A(("🛠️ Administrador /<br/>Orientador")):::actor
+    subgraph S["Sistema Refugio"]
+        UC1([Registrarse e iniciar sesión])
+        UC2([Registrar estado de ánimo])
+        UC3([Recibir recomendaciones])
+        UC4([Buscar y filtrar ejercicios])
+        UC5([Realizar ejercicio guiado])
+        UC6([Gestionar favoritos])
+        UC7([Escribir y consultar diario])
+        UC8([Ver evolución del ánimo])
+        UC9([Pedir ayuda SOS])
+        UC10([Eliminar cuenta y datos])
+        UC11([Gestionar ejercicios CRUD])
+        UC12([Consultar indicadores anónimos])
+        UC13([Exportar reporte CSV])
+    end
+    U --- UC1 & UC2 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9 & UC10
+    UC2 -. include .-> UC3
+    A --- UC1 & UC11 & UC12 & UC13
+    classDef actor fill:#E8F6F1,stroke:#0F9488,color:#1E293B

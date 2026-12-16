@@ -1,0 +1,14 @@
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 1274
+    LLOC: 893
+    SLOC: 926
+    Comments: 14
+    Single comments: 45
+    Multi: 13
+    Blank: 290
+    - Comment Stats
+        (C % L): 1%
+        (C % S): 2%
+        (C + M % L): 2%

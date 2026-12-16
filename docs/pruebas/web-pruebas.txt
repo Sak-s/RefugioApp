@@ -1,0 +1,37 @@
+✔ el nombre debe tener entre 2 y 80 caracteres sin contar espacios de los extremos
+✔ el teléfono va en E.164; se quitan espacios y guiones y vacío lo borra
+✔ el correo nuevo debe ser válido y distinto del actual
+✔ el código tiene exactamente 6 dígitos
+✔ la contraseña nueva sigue la regla del registro, coincide y es distinta
+✔ el correo pendiente se muestra enmascarado
+✔ la cuenta atrás del reenvío se muestra en minutos y segundos
+✔ el tiempo de espera del reenvío usa Retry-After si viene, o 60 segundos
+✔ Liberar Tensión: cuello, cuello (Repite), hombros y brazos
+✔ Pausa en tu silla: respaldo de movimiento, torso, tobillos y respiración
+✔ Recorrido por el cuerpo no se confunde con brazos ni cuello
+✔ Caminar con atención y Vuelve al presente
+✔ 'Suelta los hombros' no muestra el giro de hombros
+✔ Ejercicio creado por el admin sin palabras clave usa la categoría o la genérica
+✔ cada guía tiene su versión animada y su versión fija
+✔ Respiración abdominal usa la guía abdominal y 4-7-8 la de respiración
+✔ aclara la unidad y añade 'durante' (D-13)
+✔ lee la duración explícita en cifras o en palabras (D-13)
+✔ un paso con duración la usa y el resto se reparte (D-13)
+✔ 'Repite hacia la izquierda' copia la duración del paso anterior (D-14)
+✔ 'Repite cuatro ciclos' repite el ciclo anterior N − 1 veces (D-14)
+✔ 'Repite seis veces' tras inhalar 4 y exhalar 8 dura 5 ciclos más (D-14)
+✔ 'Repite a tu ritmo' no tiene duración y entra en el reparto (D-14)
+✔ un 'Repite N veces' sin ciclo con duración entra en el reparto (D-14)
+✔ el patrón de respiración da las fases que entiende la guía sincronizada
+✔ con cuenta siempre se puede iniciar el ejercicio
+✔ sin cuenta, el primer ejercicio pide la prueba y el segundo se bloquea
+✔ respuesta del servidor a la prueba
+✔ el identificador anónimo debe ser un UUID v4
+✔ indicador de Ejercicios antes y después de usar la prueba
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0

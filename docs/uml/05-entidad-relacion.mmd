@@ -1,0 +1,40 @@
+erDiagram
+    USERS ||--o{ MOOD_LOGS : registra
+    USERS ||--o{ DIARY_ENTRIES : escribe
+    USERS ||--o{ FAVORITES : marca
+    USERS ||--o{ EXERCISE_COMPLETIONS : completa
+    USERS ||--o{ PASSWORD_RESETS : solicita
+    EXERCISES ||--o{ FAVORITES : es
+    EXERCISES ||--o{ EXERCISE_COMPLETIONS : en
+    USERS { int id PK
+        string email UK
+        string password_hash
+        string role }
+    EXERCISES { int id PK
+        string title
+        string category
+        string format
+        int duration_min
+        bool active }
+    MOOD_LOGS { int id PK
+        int user_id FK
+        int level }
+    DIARY_ENTRIES { int id PK
+        int user_id FK
+        date entry_date
+        text title_encrypted
+        text content_encrypted }
+    FAVORITES { int id PK
+        int user_id FK
+        int exercise_id FK }
+    EXERCISE_COMPLETIONS { int id PK
+        int user_id FK
+        int exercise_id FK }
+    ANONYMOUS_VISITORS { int id PK
+        string anon_id UK
+        datetime first_seen_at
+        datetime trial_used_at
+        datetime converted_at }
+    PASSWORD_RESETS { int id PK
+        int user_id FK
+        string token_hash UK }
