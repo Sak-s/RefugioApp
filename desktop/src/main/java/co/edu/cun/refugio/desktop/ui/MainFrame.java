@@ -165,13 +165,6 @@ public final class MainFrame extends JFrame {
         profileContent.setOpaque(false);
         profileContent.add(profileButton, BorderLayout.WEST);
         profileContent.add(profileText, BorderLayout.CENTER);
-        javax.swing.JMenuBar menuBar = new javax.swing.JMenuBar();
-        javax.swing.JMenu account = new javax.swing.JMenu("Cuenta");
-        javax.swing.JMenuItem password = new javax.swing.JMenuItem("Cambiar contraseña");
-        password.addActionListener(event -> new PasswordDialog(this, client).setVisible(true));
-        account.add(password);
-        menuBar.add(account);
-        setJMenuBar(menuBar);
         JButton logout = Theme.actionButton("Cerrar sesión", new java.awt.Color(0xF2B6BD), Theme.DANGER);
         java.net.URL logoutImage = MainFrame.class.getResource("/images/logout.png");
         if (logoutImage != null) {
@@ -422,6 +415,12 @@ public final class MainFrame extends JFrame {
             ++refreshVersion;
             dispose();
             loginFrame.setVisible(true);
-        }, message -> Theme.showError(this, message));
+        }, message -> {
+            // La sesión ya se olvidó en memoria: se vuelve al inicio aunque no se pudiera borrar el registro.
+            ++refreshVersion;
+            dispose();
+            loginFrame.setVisible(true);
+            Theme.showError(loginFrame, message);
+        });
     }
 }

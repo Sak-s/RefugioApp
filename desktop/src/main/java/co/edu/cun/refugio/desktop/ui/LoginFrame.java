@@ -31,7 +31,7 @@ import java.util.Map;
 /** Inicio de sesión del módulo de escritorio (solo rol administrador/orientador). */
 public final class LoginFrame extends JFrame {
 
-    private final JTextField serverField = new JTextField("http://localhost:8000");
+    private final JTextField serverField = new JTextField(SessionStore.loadServer().orElse("http://localhost:8000"));
     private final JTextField emailField = new RoundedTextField();
     private final JPasswordField passwordField = new RoundedPasswordField();
     private final JLabel errorLabel = Theme.label(" ", Theme.BODY, Theme.DANGER);
@@ -182,7 +182,7 @@ public final class LoginFrame extends JFrame {
     private JPanel buildForm() {
         JPanel form = Theme.roundedPanel(Theme.CARD, Theme.LINE, 36, 24);
         form.setLayout(new GridBagLayout());
-        form.setPreferredSize(new Dimension(430, 480));
+        form.setPreferredSize(new Dimension(430, 510));
         JLabel title = Theme.label("Bienvenido de nuevo", Theme.TITLE.deriveFont(30f), Theme.TEXT);
         JLabel subtitle = Theme.label("Inicia sesión para acceder al panel administrativo.", Theme.BODY, Theme.MUTED);
         JLabel emailLabel = Theme.label("Correo electrónico", Theme.BODY, Theme.TEXT);
@@ -197,8 +197,9 @@ public final class LoginFrame extends JFrame {
         addFormRow(form, passwordLabel, 4, 0, 7);
         addFormRow(form, passwordInput(), 5, 48, 8);
         addFormRow(form, errorLabel, 6, 24, 8);
-        addFormRow(form, loginButton, 7, 48, 16);
-        addFormRow(form, legalLinks(), 8, 32, 0);
+        addFormRow(form, loginButton, 7, 48, 8);
+        addFormRow(form, accessLinks(), 8, 28, 8);
+        addFormRow(form, legalLinks(), 9, 32, 0);
         return form;
     }
 
@@ -267,13 +268,50 @@ public final class LoginFrame extends JFrame {
         return spacer;
     }
 
+    private JPanel accessLinks() {
+        JButton forgot = legalButton("¿Olvidaste tu contraseña?");
+        JButton server = legalButton("Servidor");
+        forgot.addActionListener(event -> recoverPassword());
+        server.setToolTipText(serverField.getText());
+        server.addActionListener(event -> chooseServer(server));
+        JPanel links = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
+        links.setOpaque(false);
+        links.add(forgot);
+        links.add(Theme.label("  ·  ", Theme.BODY, Theme.MUTED));
+        links.add(server);
+        return links;
+    }
+
+    private void recoverPassword() {
+        new RecoverPasswordDialog(this, createClient(), emailField.getText().trim()).setVisible(true);
+    }
+
+    private void chooseServer(JButton link) {
+        Object value = javax.swing.JOptionPane.showInputDialog(this, "Dirección de la API de Refugio:",
+                "Servidor", javax.swing.JOptionPane.PLAIN_MESSAGE, null, null, serverField.getText());
+        if (value == null) return;
+        String url = value.toString().trim();
+        if (!isServerUrl(url)) {
+            Theme.showError(this, "Escribe una dirección completa, por ejemplo http://localhost:8000");
+            return;
+        }
+        serverField.setText(url);
+        link.setToolTipText(url);
+    }
+
+    static boolean isServerUrl(String url) {
+        try {
+            java.net.URI uri = java.net.URI.create(url);
+            return ("http".equalsIgnoreCase(uri.getScheme()) || "https".equalsIgnoreCase(uri.getScheme()))
+                    && uri.getHost() != null;
+        } catch (IllegalArgumentException error) { return false; }
+    }
+
     private JPanel legalLinks() {
         JButton terms = legalButton("Términos de uso");
         JButton privacy = legalButton("Política de privacidad");
-        terms.addActionListener(event -> showLegal("Términos de uso",
-                "Refugio brinda orientación de bienestar y no reemplaza la atención profesional. Usa el panel solo para fines administrativos autorizados."));
-        privacy.addActionListener(event -> showLegal("Política de privacidad",
-                "El panel muestra únicamente indicadores agregados y anónimos. No permite consultar el contenido de los diarios ni información personal."));
+        terms.addActionListener(event -> showLegal(LegalTexts.TERMS));
+        privacy.addActionListener(event -> showLegal(LegalTexts.PRIVACY));
         JPanel links = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
         links.setOpaque(false);
         links.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -293,8 +331,8 @@ public final class LoginFrame extends JFrame {
         return button;
     }
 
-    private void showLegal(String title, String content) {
-        javax.swing.JOptionPane.showMessageDialog(this, content, title, javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    private void showLegal(LegalTexts.Document document) {
+        new LegalDialog(this, document).setVisible(true);
     }
 
     private void login() {
@@ -314,6 +352,7 @@ public final class LoginFrame extends JFrame {
             boolean saved = true;
             if ("admin".equals(user.get("role"))) {
                 saved = SessionStore.clear() && SessionStore.save(client.sessionToken());
+                SessionStore.saveServer(client.baseUrl());
             }
             return new Object[]{user, saved};
         }, result -> {
@@ -416,7 +455,8 @@ public final class LoginFrame extends JFrame {
         g.dispose();
     }
 
-    private static final class EyeToggleButton extends JButton {
+    /** Ojo para mostrar u ocultar una contraseña; lo usan todas las ventanas con contraseña. */
+    static final class EyeToggleButton extends JButton {
         private final ImageIcon openIcon = loadIcon("/images/eye.png");
         private final ImageIcon closedIcon = loadIcon("/images/eye-closed.png");
 
@@ -429,6 +469,18 @@ public final class LoginFrame extends JFrame {
             setToolTipText("Mostrar contraseña");
             getAccessibleContext().setAccessibleName("Mostrar contraseña");
             setPasswordVisible(false);
+        }
+
+        static EyeToggleButton forField(JPasswordField field) {
+            EyeToggleButton toggle = new EyeToggleButton();
+            char echo = field.getEchoChar();
+            toggle.addActionListener(event -> {
+                boolean show = field.getEchoChar() != (char) 0;
+                field.setEchoChar(show ? (char) 0 : echo);
+                toggle.setPasswordVisible(show);
+                toggle.setToolTipText(show ? "Ocultar contraseña" : "Mostrar contraseña");
+            });
+            return toggle;
         }
 
         void setPasswordVisible(boolean visible) {

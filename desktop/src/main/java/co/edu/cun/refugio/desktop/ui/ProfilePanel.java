@@ -96,6 +96,15 @@ public final class ProfilePanel extends JPanel implements javax.swing.Scrollable
         card.add(Box.createVerticalStrut(16)); card.add(role);
         card.add(Box.createVerticalStrut(6));
         card.add(Theme.label("Rol de la cuenta actual", Theme.BODY, Theme.TEXT_2));
+        card.add(Box.createVerticalStrut(24));
+        card.add(Theme.label("Seguridad", Theme.SUBTITLE, Theme.TEXT));
+        card.add(Box.createVerticalStrut(6));
+        card.add(Theme.label("Protege tu cuenta.", Theme.BODY, Theme.TEXT_2));
+        card.add(Box.createVerticalStrut(12));
+        JButton password = Theme.secondaryButton("Cambiar contraseña");
+        password.addActionListener(event -> new PasswordDialog(
+                (javax.swing.JFrame) javax.swing.SwingUtilities.getWindowAncestor(this), client).setVisible(true));
+        card.add(password);
         return card;
     }
 
@@ -127,23 +136,65 @@ public final class ProfilePanel extends JPanel implements javax.swing.Scrollable
 
     private void save() {
         String newName = name.getText().trim();
-        String newEmail = email.getText().trim();
+        String newEmail = email.getText().trim().toLowerCase(java.util.Locale.ROOT);
         if (newName.length() < 2 || newEmail.isEmpty()) {
             Theme.showError(this, "Escribe un nombre de al menos 2 caracteres y un correo válido.");
             return;
         }
-        save.setEnabled(false);
-        saving = true;
+        boolean emailChanged = !newEmail.equalsIgnoreCase(savedEmail);
+        String password = emailChanged ? askPassword() : null;
+        if (emailChanged && password == null) return;
+        busy(true);
         revision++;
-        name.setEditable(false); email.setEditable(false);
-        Theme.runAsync(() -> client.put("/api/auth/me", Map.of("name", newName, "email", newEmail)), response -> {
-            save.setEnabled(true);
-            saving = false;
-            name.setEditable(true); email.setEditable(true);
+        Theme.runAsync(() -> client.patch("/api/auth/me", Map.of("name", newName)), response -> {
             @SuppressWarnings("unchecked") Map<String, Object> user = (Map<String, Object>) response;
             applyProfile(user);
             onNameChange.accept(String.valueOf(user.get("name")));
-            JOptionPane.showMessageDialog(this, "Tus datos se actualizaron correctamente.");
-        }, message -> { saving = false; name.setEditable(true); email.setEditable(true); save.setEnabled(true); Theme.showError(this, message); });
+            if (emailChanged) {
+                requestCode(newEmail, password);
+            } else {
+                busy(false);
+                JOptionPane.showMessageDialog(this, "Tus datos se actualizaron correctamente.");
+            }
+        }, this::fail);
+    }
+
+    /** El correo no se cambia directo: la API envía un código al correo nuevo. */
+    private void requestCode(String newEmail, String password) {
+        Theme.runAsync(() -> client.requestEmailChange(newEmail, password), message -> {
+            busy(false);
+            EmailCodeDialog dialog = new EmailCodeDialog(
+                    javax.swing.SwingUtilities.getWindowAncestor(this), client, message);
+            dialog.setVisible(true);
+            if (dialog.verified()) {
+                email.setText(newEmail);
+                savedEmail = newEmail;
+                revision++;
+            }
+        }, this::fail);
+    }
+
+    private String askPassword() {
+        javax.swing.JPasswordField field = new javax.swing.JPasswordField(24);
+        JPanel row = new JPanel(new BorderLayout(4, 0));
+        row.add(field, BorderLayout.CENTER);
+        row.add(LoginFrame.EyeToggleButton.forField(field), BorderLayout.EAST);
+        Object[] content = {"Para cambiar el correo, escribe tu contraseña actual:", row};
+        int choice = JOptionPane.showConfirmDialog(this, content, "Cambiar correo",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        String value = new String(field.getPassword());
+        return choice == JOptionPane.OK_OPTION && !value.isEmpty() ? value : null;
+    }
+
+    private void busy(boolean value) {
+        saving = value;
+        save.setEnabled(!value);
+        name.setEditable(!value);
+        email.setEditable(!value);
+    }
+
+    private void fail(String message) {
+        busy(false);
+        Theme.showError(this, message);
     }
 }
