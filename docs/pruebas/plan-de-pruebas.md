@@ -69,10 +69,11 @@ La lista completa con su resultado está en `pytest-casos.txt`. Casos principale
 | CP-54 | RNF3 | Más de N solicitudes anónimas por minuto | Seguridad | 429 con mensaje claro |
 | CP-55 a CP-72 | RF1 / RNF3 (RC-17) | Mi espacio: editar nombre y teléfono (E.164), cambiar contraseña y correo con código de 6 dígitos (incorrecto, vencido, 5 intentos, reenvío 1/min, cancelar, correo tomado), exportar solo mis datos, rutas con sesión, SMTP con falla controlada y migración sin pérdida de datos | Partición, valores límite, transición de estados, seguridad | Ver `tests/test_account.py` (Santiago) |
 | CP-73 | RF1 (RC-17) | El token nuevo tras cambiar contraseña o correo respeta "Recordar sesión" (`remember`) | Partición | 30 días con `remember: true`; 8 horas sin él |
+| CP-74 a CP-80 | RF1 / RNF3 (RC-18) | Gestión de cuentas por el administrador: solo rol admin, filtrar, ordenar y paginar, crear con autorización y activación por enlace, el admin no cambia correos, admin protegido, borrado con sus datos y restablecer cierra sesiones | Partición, valores límite, seguridad | `tests/test_admin_users.py` |
 
-## 5. Casos de escritorio (13) y móvil (48)
+## 5. Casos de escritorio (17) y móvil (48)
 
-- Escritorio: CP-D01 a CP-D13 en `desktop/src/test/.../DesktopTestSuite.java`. Se ejecutan con `desktop/build.sh` (13/13 aprobados; CP-D13 corre contra la API real).
+- Escritorio: CP-D01 a CP-D17 en `desktop/src/test/`. Se ejecutan con `desktop/build.sh`; CP-D13 corre contra la API real (`REFUGIO_API`). La suite incluye además tres pruebas de regresión sin número (sesión, contraseña y perfil).
 - Móvil: 48 casos en `mobile/app/src/test/java/co/edu/cun/refugio/data/`, de CP-M01 a CP-M43 y de CP-QA01 a CP-QA05. Se ejecutan con `./gradlew test` (48/48 aprobados). Por grupo:
   - Modelos y conversión JSON: CP-M01 a CP-M07 (`ModelsTest.kt`).
   - Validaciones de formularios y fecha automática del diario: CP-M08 a CP-M13 (`ValidationTest.kt`).
@@ -104,8 +105,8 @@ Capturas en `docs/pruebas/capturas/`. Consola del navegador sin errores.
 
 | Componente | Casos | Aprobados | Cobertura de código |
 |---|---|---|---|
-| API | 92 | 92 | 99 % (SQLite y PostgreSQL) |
-| Escritorio | 13 | 13 | — |
+| API | 99 | 99 | 99 % (SQLite; CP-74 a CP-80 sin correr en PostgreSQL) |
+| Escritorio | 17 | 17 | — |
 | Web (unitarias) | 30 | 30 | Lógica sin DOM (`node --test`) |
 | Web (sistema) | 8 | 8 | — |
 | Móvil | 48 | 48 | — |

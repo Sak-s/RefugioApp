@@ -1,21 +1,19 @@
 """RF1 · Gestión de usuarios: registro, sesión, recuperación y borrado de cuenta."""
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import select, update
 
-from ..config import settings
 from ..deps import CurrentUser, DbSession, too_many_attempts
 from ..models import PasswordReset, User
 from ..schemas import (
     ForgotPasswordIn, LoginIn, MessageOut, RegisterIn, ResetPasswordIn, TokenOut, UserOut,
 )
+from ..services.account import cancel_email_change, end_other_sessions, send_password_link
 from ..services.anonymous import mark_converted
 from ..services.clock import as_utc
-from ..services.mailer import send_notice
 from ..security import (
-    create_access_token, hash_password, hash_reset_token, login_limiter, new_reset_token,
-    verify_password,
+    create_access_token, hash_password, hash_reset_token, login_limiter, verify_password,
 )
 
 router = APIRouter(prefix="/api/auth", tags=["Autenticación"])
@@ -73,16 +71,7 @@ def forgot_password(data: ForgotPasswordIn, db: DbSession) -> MessageOut:
     """Genera un enlace temporal y lo envía con services.mailer (sin SMTP, queda en el log)."""
     user = db.scalar(select(User).where(User.email == data.email.lower()))
     if user is not None:
-        token, token_hash = new_reset_token()
-        expires = datetime.now(timezone.utc) + timedelta(minutes=settings.reset_token_minutes)
-        db.add(PasswordReset(user_id=user.id, token_hash=token_hash, expires_at=expires))
-        db.commit()
-        send_notice(
-            user.email,
-            "Restablece tu contraseña de Refugio",
-            f"Para crear una contraseña nueva abre este enlace: /restablecer.html?token={token}\n"
-            f"Vence en {settings.reset_token_minutes} minutos. Si no lo pediste, ignora este correo.",
-        )
+        send_password_link(db, user, "Restablece tu contraseña de Refugio", "Para crear una contraseña nueva")
     # Mismo mensaje exista o no el correo, para no revelar qué cuentas existen.
     return MessageOut(message="Si el correo está registrado, recibirás un enlace para restablecer tu contraseña")
 
@@ -94,6 +83,8 @@ def reset_password(data: ResetPasswordIn, db: DbSession) -> MessageOut:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "El enlace no es válido o ya expiró")
     user = db.get(User, reset.user_id)
     user.password_hash = hash_password(data.new_password)
-    reset.used = True
-    db.commit()
+    # Recuperar la cuenta saca a quien tuviera una sesión y anula los demás enlaces y cambios pendientes.
+    end_other_sessions(user)
+    db.execute(update(PasswordReset).where(PasswordReset.user_id == user.id).values(used=True))
+    cancel_email_change(db, user)
     return MessageOut(message="Tu contraseña fue actualizada. Ya puedes iniciar sesión")

@@ -45,6 +45,7 @@ Algunas variables de entorno útiles:
 | Variable | Para qué |
 |---|---|
 | `REFUGIO_DATABASE_URL` | Conectarse a otra base, por ejemplo `postgresql+psycopg://usuario:clave@host:5432/refugio` |
+| `REFUGIO_PUBLIC_URL` | Dirección pública del sitio para los enlaces de los correos (por defecto `http://localhost:8000`) |
 | `REFUGIO_ADMIN_EMAIL`, `REFUGIO_ADMIN_PASSWORD` | Cambiar la cuenta de administrador antes de publicar |
 | `REFUGIO_SMTP_HOST`, `REFUGIO_SMTP_PORT`, `REFUGIO_SMTP_USER`, `REFUGIO_SMTP_PASSWORD`, `REFUGIO_MAIL_FROM` | Enviar correos de verdad (recuperar contraseña, cambiar correo). Sin ellas, los correos aparecen en la consola del servidor |
 
@@ -77,7 +78,9 @@ Necesitas Java 17 o superior y la API encendida.
 java -jar entregables/refugio-desktop.jar
 ```
 
-Entra con la cuenta de administrador. Desde ahí se ven los indicadores, se administra el catálogo de ejercicios y se exporta un reporte en CSV.
+Entra con la cuenta de administrador. Desde ahí se ven los indicadores, se administran el catálogo de ejercicios y las cuentas de usuario (al crear una se confirma la autorización de la persona, que recibe un enlace para poner su propia contraseña; su correo solo lo cambia ella), se edita el perfil propio (el cambio de correo se confirma con un código), se cambia la contraseña y se exporta un reporte en CSV.
+
+En la pantalla de acceso, **¿Olvidaste tu contraseña?** pide el enlace de recuperación y permite crear la contraseña nueva pegando ese enlace. **Servidor** cambia la dirección de la API (por defecto `http://localhost:8000`). Sin SMTP configurado, el enlace y los códigos aparecen en la consola del servidor.
 
 Para compilarla desde el código: `cd desktop && ./build.sh` (en Windows, con Git Bash).
 
@@ -93,9 +96,9 @@ Para compilarla desde el código: `cd desktop && ./build.sh` (en Windows, con Gi
 
 - Las contraseñas se guardan con bcrypt y las sesiones usan JWT (8 horas, o 30 días con "Recordar sesión").
 - El título y el texto del diario se guardan cifrados.
-- Cada persona solo ve sus propios datos; el administrador solo ve totales.
+- Cada persona solo ve sus propios datos. El administrador ve totales y, para gestionar cuentas, nombre, correo y rol; nunca el diario, los ánimos ni los favoritos.
 - Después de 5 intentos fallidos, el inicio de sesión se bloquea 15 minutos.
-- Cambiar la contraseña o el correo cierra las sesiones abiertas en otros dispositivos.
+- Cambiar o restablecer la contraseña, o cambiar el correo, cierra las sesiones abiertas en otros dispositivos.
 - Cualquiera puede descargar sus datos o borrar su cuenta desde Mi espacio (Ley 1581 de 2012).
 - Para publicarla en internet, la API debe ir detrás de HTTPS.
 

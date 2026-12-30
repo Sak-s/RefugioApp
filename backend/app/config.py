@@ -61,6 +61,10 @@ class Settings:
     max_login_attempts: int = 5
     login_block_minutes: int = 15
     anonymous_requests_per_minute: int = 30
+    # Dirección pública del sitio, para que los enlaces de los correos se puedan abrir.
+    public_url: str = field(
+        default_factory=lambda: os.getenv("REFUGIO_PUBLIC_URL", "http://localhost:8000").rstrip("/")
+    )
     admin_email: str = field(
         default_factory=lambda: os.getenv("REFUGIO_ADMIN_EMAIL", "admin@refugio.app")
     )

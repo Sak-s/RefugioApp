@@ -31,17 +31,25 @@ Defectos reales encontrados durante la construcción de Refugio (28 de noviembre
 | D-25 | Pruebas de sistema (UI) | Móvil | Revisión en el emulador del reproductor con guía (Respiración 4-7-8) | El círculo de respiración y la cuenta de pasos usaban relojes distintos (`delay(1000)` en dos bucles, y luego el reloj de fotogramas para la guía): en el emulador lento se desfasaban varios segundos y el círculo decía "Exhala" mientras el paso decía "Sostén". | Media | Un solo reloj de fotogramas (`rememberFrameTime`) para el círculo, la guía y la cuenta de pasos; la fase se calcula con la función pura `breathMomentAt`. Pruebas CP-M30 y CP-M31. Verificado en el emulador: círculo, guía y paso coinciden. | Cerrado |
 | D-26 | Pruebas de sistema (UI) | Móvil | Prueba en el emulador de "Tu cuenta" en Mi espacio contra la API nueva (RC-17) | Al cerrar cualquier diálogo de la cuenta (correo, código o contraseña), el foco volvía al campo "Nombre" y el teclado se abría solo, tapando la pantalla. El formulario de datos personales conservaba el foco mientras el diálogo estaba abierto. | Baja | Al abrir un diálogo se suelta el foco del formulario (`LocalFocusManager.clearFocus()` en `AccountSection`, `AccountScreen.kt`). Cambio de interfaz sin lógica pura que probar. Verificado en el emulador: después de tocar "Nombre", abrir "Cambiar correo" y cerrar el código, el teclado queda oculto (`mInputShown=false`). | Cerrado |
 | D-27 | Pruebas de sistema (UI) | Web | Revisión de capturas de "Tu cuenta" (Playwright, 1280 px) | En el diálogo "Escribe el código", los tres botones (Cancelar cambio, Reenviar código y Confirmar) no cabían en una fila y el primero se salía del borde del diálogo. | Baja | `.modal-actions` permite pasar los botones a otra línea (`flex-wrap: wrap`) en pantallas anchas; en móvil ya se apilaban. Verificado de nuevo con capturas a 1280 y 390 px. | Cerrado |
+| D-28 | Revisión de código | Escritorio | Comparación de las llamadas del escritorio con las rutas de la API | Cerrar sesión llamaba a `POST /api/auth/logout`, que no existe: la API respondía error y la sesión no se cerraba. | Alta | El escritorio borra la sesión en el equipo, como la web. Prueba CP-D14. | Cerrado |
+| D-29 | Revisión de código | Escritorio | Comparación de las llamadas del escritorio con las rutas de la API | Guardar el perfil usaba `PUT /api/auth/me`; la API solo acepta `PATCH` y el correo se cambia con un código. | Media | `PATCH` para el nombre y flujo de código para el correo. Prueba CP-D15. | Cerrado |
+| D-30 | Revisión de código | Escritorio | Comparación de las llamadas del escritorio con las rutas de la API | La pestaña Usuarios llamaba a cuatro rutas de `/api/admin/` que no existían. | Alta | Rutas agregadas a la API (RC-18). Pruebas CP-74 a CP-79. | Cerrado |
+| D-31 | Revisión de código | Escritorio | Comparación de las llamadas del escritorio con las rutas de la API | El campo del servidor existía en el código pero no se mostraba: la app solo podía usar `localhost:8000`. | Baja | Opción "Servidor" en el acceso; se recuerda la dirección. Prueba CP-D17. | Cerrado |
+| D-32 | Revisión de código | Escritorio | Comparación de las llamadas del escritorio con las rutas de la API | Tras cambiar la contraseña, el escritorio recibía un token de 8 horas aunque la sesión era de 30 días. | Baja | Se envía `remember: true`. | Cerrado |
+| D-33 | Revisión de código | API y escritorio | Revisión de privacidad antes del commit | El administrador podía cambiar el correo de una persona o fijar su contraseña, entrar a la cuenta y leer el diario. | Alta | El administrador solo cambia el nombre y la persona crea su contraseña con un enlace. Pruebas CP-76 y CP-77. | Cerrado |
+| D-34 | Revisión de código | API | Revisión de `reset_password` | Restablecer la contraseña no cerraba las sesiones abiertas ni anulaba otros enlaces. | Alta | Sube la versión de sesión y anula los enlaces pendientes. Prueba CP-80. | Cerrado |
+| D-35 | Revisión de código | API | Revisión del correo de recuperación | El enlace no tenía dominio y no se podía abrir desde un correo. | Media | Se antepone `REFUGIO_PUBLIC_URL`. Prueba CP-76. | Cerrado |
 
 ## Resumen por fase
 
 | Fase | Defectos | % |
 |---|---|---|
-| Revisión de código | 4 | 14,8 % |
-| Análisis estático | 2 | 7,4 % |
-| Análisis de métricas | 2 | 7,4 % |
-| Pruebas unitarias / integración | 2 | 7,4 % |
-| Pruebas de sistema (UI) | 16 | 59,3 % |
-| Revisión de usabilidad | 1 | 3,7 % |
-| **Total** | **27** | 100 % |
+| Revisión de código | 12 | 34,3 % |
+| Análisis estático | 2 | 5,7 % |
+| Análisis de métricas | 2 | 5,7 % |
+| Pruebas unitarias / integración | 2 | 5,7 % |
+| Pruebas de sistema (UI) | 16 | 45,7 % |
+| Revisión de usabilidad | 1 | 2,9 % |
+| **Total** | **35** | 100 % |
 
-Defectos en producción (después de entregar): 0 a la fecha. Densidad de defectos encontrados antes de entregar: 27 defectos / 4,30 KLOC (líneas de código en funciones medidas con lizard: API 762, web 1 767, escritorio 903 y móvil 864; ver `metricas-producto.md`) ≈ **6,28 defectos por KLOC**. Escritorio y móvil usan la medición del 15-dic-2026 hasta recalcular sobre el repositorio completo.
+Defectos en producción (después de entregar): 0 a la fecha. Densidad de defectos encontrados antes de entregar: 27 defectos (D-01 a D-27) / 4,30 KLOC (líneas de código en funciones medidas con lizard: API 762, web 1 767, escritorio 903 y móvil 864; ver `metricas-producto.md`) ≈ **6,28 defectos por KLOC**. Escritorio y móvil usan la medición del 15-dic-2026 hasta recalcular sobre el repositorio completo. D-28 a D-35 entran en la densidad cuando se vuelvan a medir las líneas.
