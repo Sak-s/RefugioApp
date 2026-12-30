@@ -53,3 +53,16 @@ Compatible: solo se agregan rutas y campos.
 - `password` y `email/verify` aceptan `remember` (opcional). Si es `true`, el token nuevo dura 30 días, igual que una sesión con "Recordar sesión".
 - Los correos salen por SMTP si están definidas `REFUGIO_SMTP_HOST`, `REFUGIO_SMTP_PORT`, `REFUGIO_SMTP_USER`, `REFUGIO_SMTP_PASSWORD` y `REFUGIO_MAIL_FROM`. Si no, se escriben en la consola del servidor.
 - Al arrancar, la API agrega las columnas nuevas a `users` sin borrar datos.
+
+## 23 de diciembre de 2026 · Gestión de cuentas para el escritorio (RC-18)
+
+Compatible: se agregan rutas. Todas exigen `Authorization: Bearer` de un administrador (401 sin sesión, 403 con rol de usuario).
+
+- `GET /api/admin/users-page`: `q`, `id_filter`, `name`, `email`, `role` (filtros, sin distinguir tildes ni mayúsculas), `sort` (`id`, `name`, `email`, `role`), `descending`, `limit` (1–50) y `offset`. Responde `{"items": [{"id", "name", "email", "role"}], "total": n}`.
+- `POST /api/admin/users` `{"name", "email", "consent": true}` → **201**. Crea una cuenta con rol de usuario y envía a la persona un enlace para crear su contraseña; **422** sin `consent`, **409** si el correo existe.
+- `PUT /api/admin/users/{id}` `{"name", "email"}`: solo cambia el nombre. Un correo distinto responde **403**, para que el administrador no pueda apropiarse de la cuenta.
+- `DELETE /api/admin/users/{id}`: borra la cuenta y todos sus datos.
+- Las cuentas administradoras no se pueden editar ni eliminar (**403**).
+- El escritorio deja de llamar a `POST /api/auth/logout` y `PUT /api/auth/me`, que no existen: cierra la sesión en el equipo y usa `PATCH /api/auth/me`.
+- `POST /api/auth/reset-password` ahora cierra las sesiones abiertas, anula los demás enlaces y cancela un cambio de correo pendiente. Los clientes no cambian: un token anterior responde 401.
+- Los enlaces de los correos incluyen el dominio (`REFUGIO_PUBLIC_URL`).

@@ -12,6 +12,7 @@ import java.util.prefs.Preferences;
 /** Guarda únicamente el token cifrado con la protección de datos del usuario de Windows. */
 public final class SessionStore {
     private static final String KEY = "sesion_protegida";
+    private static final String SERVER_KEY = "servidor_api";
     private SessionStore() { }
 
     public static boolean save(String token) {
@@ -29,6 +30,21 @@ public final class SessionStore {
             String encrypted = Preferences.userNodeForPackage(SessionStore.class).get(KEY, "");
             return encrypted.isEmpty() ? Optional.empty() : transform(encrypted, false);
         } catch (SecurityException error) { return Optional.empty(); }
+    }
+
+    /** Dirección de la API usada en el último inicio de sesión; no es un dato secreto. */
+    public static Optional<String> loadServer() {
+        try {
+            return Optional.ofNullable(Preferences.userNodeForPackage(SessionStore.class).get(SERVER_KEY, null));
+        } catch (SecurityException error) { return Optional.empty(); }
+    }
+
+    public static void saveServer(String url) {
+        try {
+            Preferences store = Preferences.userNodeForPackage(SessionStore.class);
+            store.put(SERVER_KEY, url); store.flush();
+        }
+        catch (BackingStoreException | SecurityException error) { /* se usará la dirección por defecto */ }
     }
 
     public static boolean clear() {

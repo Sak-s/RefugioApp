@@ -15,10 +15,10 @@ from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..deps import too_many_attempts
-from ..models import EmailCode, Exercise, User
+from ..models import EmailCode, Exercise, PasswordReset, User
 from ..schemas import ExportExerciseOut, ExportOut, ExportProfileOut, MoodOut
 from ..security import (
-    hash_verification_code, login_limiter, new_verification_code, same_hash, verify_password,
+    hash_verification_code, login_limiter, new_reset_token, new_verification_code, same_hash, verify_password,
 )
 from .clock import as_utc
 from .mailer import MailDeliveryError, send_mail, send_notice
@@ -50,6 +50,19 @@ def check_current_password(user: User, password: str) -> None:
 def end_other_sessions(user: User) -> None:
     """Sube la versión de sesión: todos los tokens emitidos antes dejan de servir."""
     user.token_version = (user.token_version or 0) + 1
+
+
+# --- Enlace para crear una contraseña ---------------------------------------
+
+def send_password_link(db: Session, user: User, subject: str, intro: str) -> None:
+    """Genera un enlace temporal de un solo uso y lo envía al correo de la persona."""
+    token, token_hash = new_reset_token()
+    db.add(PasswordReset(user_id=user.id, token_hash=token_hash,
+                         expires_at=_now() + timedelta(minutes=settings.reset_token_minutes)))
+    db.commit()
+    send_notice(user.email, subject,
+                f"{intro} abre este enlace: {settings.public_url}/restablecer.html?token={token}\n"
+                f"Vence en {settings.reset_token_minutes} minutos. Si no lo pediste, ignora este correo.")
 
 
 # --- Cambio de correo -------------------------------------------------------

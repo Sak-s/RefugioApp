@@ -132,6 +132,42 @@ class EmailCodeIn(BaseModel):
     remember: bool = Field(default=False, description="True si la sesión actual usa 'Recordar sesión' (token de 30 días)")
 
 
+# --- Administración de cuentas (panel de escritorio) ------------------------
+
+class AdminUserEditIn(BaseModel):
+    name: ProfileName
+    email: EmailStr
+
+
+class AdminUserIn(AdminUserEditIn):
+    """Sin contraseña: la crea la persona con el enlace que le llega al correo."""
+
+    consent: bool
+
+    @field_validator("consent")
+    @classmethod
+    def consent_is_required(cls, value: bool) -> bool:
+        if not value:
+            raise ValueError("Confirma que tienes la autorización de la persona para crear su cuenta")
+        return value
+
+
+class AdminUserOut(BaseModel):
+    """Solo datos de la cuenta: nada del diario, ánimos ni favoritos."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    name: str
+    email: str
+    role: str
+
+
+class UsersPageOut(BaseModel):
+    items: list[AdminUserOut]
+    total: int
+
+
 class ExportProfileOut(UserOut):
     consent_at: datetime
 

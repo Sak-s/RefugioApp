@@ -63,13 +63,12 @@ public class ApiClient {
         return (Map<String, Object>) response.get("user");
     }
 
-    public void logout() {
-        if (token != null) {
-            try { post("/api/auth/logout", Map.of()); }
-            catch (ApiException error) { if (error instanceof SessionExpiredException || error.status() != 401) throw error; }
-        }
+    /** Cierra la sesión en este equipo (como la web): olvida el token en memoria y el guardado. */
+    public synchronized void logout() {
         token = null;
-        if (!SessionStore.clear()) throw new ApiException("La sesión fue revocada, pero Windows no permitió borrar el registro local.", 0);
+        if (!clearSession.getAsBoolean()) {
+            throw new ApiException("Se cerró la sesión, pero Windows no permitió borrar su registro local.", 0);
+        }
     }
 
     public String sessionToken() { return token; }
@@ -78,18 +77,57 @@ public class ApiClient {
     @SuppressWarnings("unchecked")
     public synchronized boolean changePassword(String currentPassword, String newPassword) {
         String previousToken = token;
+        // remember: el escritorio siempre inicia con "Recordar sesión"; el token nuevo debe durar lo mismo.
         Map<String, Object> response = (Map<String, Object>) post("/api/auth/me/password",
-                Map.of("current_password", currentPassword, "new_password", newPassword));
-        Object newToken = response.get("access_token");
-        if (!(newToken instanceof String value) || value.isBlank()) {
-            throw new ApiException("La contraseña cambió, pero el servidor no entregó una sesión válida. Inicia sesión de nuevo.", 0);
-        }
-        return replaceToken(previousToken, value);
+                Map.of("current_password", currentPassword, "new_password", newPassword, "remember", true));
+        return replaceToken(previousToken, requireToken(response, "La contraseña cambió"));
+    }
+
+    /** Paso 1 del cambio de correo: pide el código al correo nuevo. Devuelve el mensaje del servidor. */
+    public String requestEmailChange(String newEmail, String currentPassword) {
+        return message(post("/api/auth/me/email",
+                Map.of("new_email", newEmail, "current_password", currentPassword)));
+    }
+
+    /** Paso 2: confirma el código. Devuelve false si el token nuevo no se pudo guardar en el equipo. */
+    @SuppressWarnings("unchecked")
+    public synchronized boolean verifyEmailChange(String code) {
+        String previousToken = token;
+        Map<String, Object> response = (Map<String, Object>) post("/api/auth/me/email/verify",
+                Map.of("code", code, "remember", true));
+        return replaceToken(previousToken, requireToken(response, "El correo cambió"));
+    }
+
+    public String resendEmailCode() {
+        return message(post("/api/auth/me/email/resend", Map.of()));
+    }
+
+    public String cancelEmailChange() {
+        return message(delete("/api/auth/me/email/pending"));
+    }
+
+    /** Pide el enlace de recuperación. El servidor responde igual exista o no la cuenta. */
+    public String forgotPassword(String email) {
+        return message(post("/api/auth/forgot-password", Map.of("email", email)));
+    }
+
+    public String resetPassword(String recoveryToken, String newPassword) {
+        return message(post("/api/auth/reset-password",
+                Map.of("token", recoveryToken, "new_password", newPassword)));
+    }
+
+    private static String message(Object response) {
+        return response instanceof Map<?, ?> map && map.get("message") instanceof String text ? text : "";
+    }
+
+    private static String requireToken(Map<String, Object> response, String done) {
+        if (response.get("access_token") instanceof String value && !value.isBlank()) return value;
+        throw new ApiException(done + ", pero el servidor no entregó una sesión válida. Inicia sesión de nuevo.", 0);
     }
 
     private synchronized boolean replaceToken(String previousToken, String newToken) {
         if (previousToken == null || !previousToken.equals(token)) {
-            throw new ApiException("La contraseña cambió, pero la sesión ya se cerró. Inicia sesión de nuevo.", 0);
+            throw new ApiException("El cambio se guardó, pero la sesión ya se cerró. Inicia sesión de nuevo.", 0);
         }
         token = newToken;
         return clearSession.getAsBoolean() && saveSession.test(newToken);
@@ -112,6 +150,10 @@ public class ApiClient {
 
     public Object post(String path, Object body) {
         return send("POST", path, body);
+    }
+
+    public Object patch(String path, Object body) {
+        return send("PATCH", path, body);
     }
 
     public Object put(String path, Object body) {

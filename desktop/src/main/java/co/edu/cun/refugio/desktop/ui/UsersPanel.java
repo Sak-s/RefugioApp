@@ -349,19 +349,21 @@ public final class UsersPanel extends JPanel {
     private void editUser(Map<String, Object> user) {
         JTextField name = new JTextField(user == null ? "" : user.get("name").toString(), 24);
         JTextField email = new JTextField(user == null ? "" : user.get("email").toString(), 24);
-        JPasswordField password = new JPasswordField(24);
-        if (!showUserForm(user == null, name, email, password)) return;
+        if (!showUserForm(user == null, name, email)) return;
         String n = name.getText().trim(), e = email.getText().trim();
         if (n.isEmpty() || e.isEmpty()) { Theme.showError(owner, "Escribe el nombre y el correo."); return; }
         Map<String, Object> body = new java.util.HashMap<>();
         body.put("name", n); body.put("email", e);
-        if (user == null) body.put("password", new String(password.getPassword()));
-        password.setText("");
+        if (user == null) body.put("consent", true); // El formulario no deja guardar sin marcar la casilla.
         Theme.runAsync(() -> user == null ? client.post("/api/admin/users", body)
-                : client.put("/api/admin/users/" + user.get("id"), body), result -> onChange.run(), message -> Theme.showError(owner, message));
+                : client.put("/api/admin/users/" + user.get("id"), body), result -> {
+            onChange.run();
+            if (user == null) JOptionPane.showMessageDialog(owner,
+                    "Cuenta creada. La persona recibirá un enlace para crear su contraseña.");
+        }, message -> Theme.showError(owner, message));
     }
 
-    private boolean showUserForm(boolean creating, JTextField name, JTextField email, JPasswordField password) {
+    private boolean showUserForm(boolean creating, JTextField name, JTextField email) {
         JDialog dialog = new JDialog(owner, creating ? "Nuevo usuario" : "Editar usuario", true);
         JPanel header = new JPanel();
         header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
@@ -377,19 +379,28 @@ public final class UsersPanel extends JPanel {
         form.setBorder(BorderFactory.createEmptyBorder(12, 18, 10, 18));
         addUserField(form, 0, "Nombre", name);
         addUserField(form, 1, "Correo electrónico", email);
+        email.setEditable(creating); // Solo la persona cambia su correo.
+        JCheckBox consent = new JCheckBox("Tengo la autorización de esta persona (Ley 1581)");
+        consent.setFont(Theme.BODY.deriveFont(13f));
+        consent.setOpaque(false);
+        GridBagConstraints note = new GridBagConstraints();
+        note.gridx = 1;
+        note.gridy = 2;
+        note.anchor = GridBagConstraints.WEST;
+        note.insets = new Insets(0, 4, 4, 4);
         if (creating) {
-            addUserField(form, 2, "Contraseña inicial", password);
-            GridBagConstraints helpPosition = new GridBagConstraints();
-            helpPosition.gridx = 1;
-            helpPosition.gridy = 3;
-            helpPosition.anchor = GridBagConstraints.WEST;
-            helpPosition.insets = new Insets(0, 4, 4, 4);
-            form.add(Theme.label("Mínimo 8 caracteres, con letras y números.", Theme.BODY.deriveFont(12f), Theme.TEXT_2), helpPosition);
+            form.add(consent, note);
+            note.gridy = 3;
+            form.add(Theme.label("Recibirá un enlace para crear su contraseña.", Theme.BODY.deriveFont(12f), Theme.TEXT_2), note);
+        } else {
+            form.add(Theme.label("El correo solo lo cambia la persona.", Theme.BODY.deriveFont(12f), Theme.TEXT_2), note);
         }
         JPanel footer = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 5));
         footer.setBackground(Theme.CARD);
         JButton cancel = Theme.secondaryButton("Cancelar");
         JButton save = Theme.primaryButton("Guardar");
+        save.setEnabled(!creating);
+        consent.addActionListener(event -> save.setEnabled(consent.isSelected()));
         boolean[] accepted = {false};
         cancel.addActionListener(event -> dialog.dispose());
         save.addActionListener(event -> { accepted[0] = true; dialog.dispose(); });

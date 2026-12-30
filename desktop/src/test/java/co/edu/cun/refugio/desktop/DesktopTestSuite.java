@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Pruebas unitarias del módulo de escritorio (casos CP-D01 a CP-D12).
+ * Pruebas unitarias del módulo de escritorio (casos CP-D01 a CP-D17).
  * Se ejecutan sin librerías externas: {@code java -cp ... DesktopTestSuite}.
  * Si se quiere probar contra la API real: la variable REFUGIO_API=http://localhost:8000.
  */
@@ -42,9 +42,13 @@ public final class DesktopTestSuite {
         run("Sesión invalidada y campos opcionales", co.edu.cun.refugio.desktop.api.SessionRegressionTest::verify);
         run("Validación de contraseña", co.edu.cun.refugio.desktop.ui.PasswordValidationTest::verify);
         run("Perfil conserva cambios durante recarga", co.edu.cun.refugio.desktop.ui.ProfileRegressionTest::verify);
+        run("CP-D14 Cierre de sesión sin llamar a la API", co.edu.cun.refugio.desktop.api.AccountRequestsTest::logoutIsLocal);
+        run("CP-D15 Recuperación y cambio de correo usan las rutas de la API", co.edu.cun.refugio.desktop.api.AccountRequestsTest::requests);
+        run("CP-D16 Código tomado del enlace de recuperación", co.edu.cun.refugio.desktop.ui.AccessInputTest::recoveryToken);
+        run("CP-D17 Dirección del servidor", co.edu.cun.refugio.desktop.ui.AccessInputTest::serverUrl);
         String api = System.getProperty("refugio.api", System.getenv("REFUGIO_API"));
         if (api != null) {
-            run("CP-D13 Integración: login admin y estadísticas", () -> integration(api));
+            run("CP-D13 Integración: login admin, estadísticas y usuarios", () -> integration(api));
         }
         String accountApi = System.getenv("REFUGIO_ACCOUNT_TEST_API");
         if (accountApi != null) run("Cambio de contraseña con usuario de prueba",
@@ -155,6 +159,8 @@ public final class DesktopTestSuite {
         Stats stats = Stats.fromJson(client.getObject("/api/admin/stats"));
         check(stats.moodDistribution().size() == 5, "cinco niveles de ánimo");
         check(client.getList("/api/exercises").size() >= 10, "catálogo inicial");
+        Map<String, Object> page = client.getObject("/api/admin/users-page?limit=50&offset=0&sort=name&descending=false&q=");
+        check(page.containsKey("items") && page.containsKey("total"), "listado de usuarios");
     }
 
     // ---- Datos de ejemplo --------------------------------------------------
